@@ -74,6 +74,31 @@ details.pass summary{padding:4px 8px;font-size:12px;color:var(--ink2);cursor:poi
 .foot .hint{font-size:11px;color:var(--ink2)}
 .play{padding:3px 10px;border-radius:8px;border:1px solid var(--acc);background:none;color:var(--acc);font-size:12px;margin-bottom:6px}
 .ph{font-size:12.5px;padding:6px 8px;border-radius:8px;background:var(--soft);margin-bottom:6px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.tab{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);font-weight:600;font-size:13px}
+.tab[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.sm{font-size:11.5px;padding:3px 8px}
+.ghost.sm{padding:4px 10px;font-size:12.5px}
+.search{flex:1;min-width:180px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.blist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.blist li{border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.blist li.open{border-color:var(--acc)}
+.bh{width:100%;text-align:left;border:none;background:none;padding:8px 10px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline}
+.bh .bt{font-size:11.5px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.bh .bb{font-size:13px}
+.bh .bs{grid-column:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.st{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--soft)}
+.st.wrong{color:var(--no)} .st.right{color:var(--ok)} .st.new{color:var(--ink2)}
+.dt{padding:0 10px 8px;font-size:13.5px}
+.bo{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+.bo li{border:none;padding:3px 8px;border-radius:6px;background:var(--soft)}
+.bo li.ans{background:color-mix(in srgb,var(--ok) 15%,var(--card));font-weight:600}
+.ct{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+.ct th,.ct td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right}
+.ct th:first-child,.ct td:first-child{text-align:left}
+.ct tr[data-cty]{cursor:pointer}
+.ct tr[data-cty]:hover td{background:var(--soft)}
+.ct tr.grp td{font-weight:700;background:var(--soft)}
 /* collapsed strip */
 #card.mini .body,#card.mini .foot{display:none}
 #card.mini{min-height:0}
@@ -84,7 +109,7 @@ body.pip #card.mini{height:100vh;justify-content:center}
 <body>
 <div class="page" id="page">
   <h1>多益懸浮小窗</h1>
-  <p class="lead">一次一題的多益練習。按「開啟懸浮小窗」會彈出一個永遠在最上層的小視窗，可以拖到螢幕角落，一邊做事一邊練習。</p>
+  <p class="lead">一次一題的多益練習。按「開啟懸浮小窗」會彈出一個永遠在最上層的小視窗，可以拖到螢幕角落，一邊做事一邊練習。下方可以看錯題本、瀏覽全部題目和分類統計。</p>
   <div class="launch"><button class="big" id="openPip">開啟懸浮小窗</button><span class="note" id="pipNote"></span></div>
 
   <div id="home"></div>
@@ -101,6 +126,8 @@ body.pip #card.mini{height:100vh;justify-content:center}
   </div>
 
   <div class="box"><h2>進度</h2><div class="stats" id="stats"></div><div class="row" style="margin-top:10px"><button class="ghost" id="reset">清除作答紀錄</button><span class="note">紀錄只存在這台電腦的瀏覽器裡。</span></div></div>
+
+  <div class="box"><h2>題庫與錯題</h2><div id="browse"></div></div>
 
   <div class="box"><h2>快捷鍵（在小窗裡）</h2><p class="note" style="margin:0"><kbd>1</kbd>–<kbd>4</kbd> 或 <kbd>A</kbd>–<kbd>D</kbd> 作答・<kbd>Enter</kbd> 下一題・<kbd>H</kbd> 收合成一條・<kbd>R</kbd> 重播聽力・<kbd>P</kbd> 展開／收起文章</p></div>
   <p class="note">題目為依多益官方題型原創的練習題，不是 ETS 官方試題。單字題來自多益常見職場主題。</p>
@@ -254,9 +281,9 @@ function render() {
 function answer(k) {
   if (!cur || pick != null || k >= cur.o.length) return;
   pick = k; const ok = k === cur.a;
-  const r = st.rec[cur.id] = st.rec[cur.id] || [0, 0, 0]; r[0]++; if (ok) r[1]++; r[2] = ok ? 1 : 0;
+  const r = st.rec[cur.id] = st.rec[cur.id] || [0, 0, 0]; r[0]++; if (ok) r[1]++; r[2] = ok ? 1 : 0; r[3] = Date.now();
   st.seen++; if (ok) { st.ok++; st.streak++; st.best = Math.max(st.best, st.streak); } else st.streak = 0;
-  save(); render(); renderStats();
+  save(); render(); renderStats(); drawBrowse();
   const fb = $('.fb', card); if (fb) fb.scrollIntoView({ block: 'nearest' });
 }
 card.addEventListener('click', e => {
@@ -327,9 +354,96 @@ function renderStats() {
   const wrong = Object.values(st.rec).filter(r => r[2] === 0).length;
   $('#stats').innerHTML = `<div><b>${st.seen}</b><span>作答次數</span></div><div><b>${st.seen ? Math.round(st.ok / st.seen * 100) + '%' : '–'}</b><span>正確率</span></div><div><b>${done}/${total}</b><span>做過的題目</span></div><div><b>${wrong}</b><span>待複習錯題</span></div>`;
 }
-$('#reset').onclick = () => { if (confirm('確定要清除所有作答紀錄？')) { st.rec = {}; st.seen = 0; st.ok = 0; st.streak = 0; st.best = 0; save(); renderStats(); next(); } };
+$('#reset').onclick = () => { if (confirm('確定要清除所有作答紀錄？')) { st.rec = {}; st.seen = 0; st.ok = 0; st.streak = 0; st.best = 0; save(); renderStats(); drawBrowse(); next(); } };
 
-applyLook(); drawSettings(); renderStats(); parkHere(); next();
+
+/* ---------- big-page browser: wrong book, all questions, category stats ---------- */
+const BT = [['all', '全部題型']].concat(TYPES.map(([k, t]) => [k, t.replace('（耳機）', '')]));
+const typeOf = id => { if (id.startsWith('W-')) return 'w'; const q = QMAP.get(id); for (const [k, , f] of TYPES) if (f && f(q)) return k; return ''; };
+const tagOf = id => id.startsWith('W-') ? vocab.themes[W[+id.slice(2)][4]] : QMAP.get(id).t;
+const ALL_IDS = questions.map(q => q.id).concat(W.map((_, i) => 'W-' + i));
+const bv = { tab: 'wrong', type: 'all', tag: 'all', status: 'all', q: '', limit: 30, open: new Set() };
+function statusOf(id) { const r = st.rec[id]; return !r ? 'new' : r[2] === 0 ? 'wrong' : 'right'; }
+function textOf(id) {
+  if (id.startsWith('W-')) { const w = W[+id.slice(2)]; return [w[0], w[1], w[2], w[3]].join(' ').toLowerCase(); }
+  const q = QMAP.get(id); const s = q.p ? sets[q.p] : null;
+  return [q.q, q.o.join(' '), q.e, q.t, q.ph ? q.ph.d : '', s ? s.t : ''].join(' ').toLowerCase();
+}
+function filtered() {
+  let ids = ALL_IDS;
+  if (bv.tab === 'wrong') ids = ids.filter(id => statusOf(id) === 'wrong').sort((a, b) => (st.rec[b][3] || 0) - (st.rec[a][3] || 0));
+  if (bv.type !== 'all') ids = ids.filter(id => typeOf(id) === bv.type);
+  if (bv.tag !== 'all') ids = ids.filter(id => tagOf(id) === bv.tag);
+  if (bv.tab === 'all' && bv.status !== 'all') ids = ids.filter(id => statusOf(id) === bv.status);
+  if (bv.q.trim()) { const k = bv.q.trim().toLowerCase(); ids = ids.filter(id => textOf(id).includes(k)); }
+  return ids;
+}
+function recLine(id) {
+  const r = st.rec[id]; if (!r) return '<span class="st new">未作答</span>';
+  return `<span class="st ${r[2] ? 'right' : 'wrong'}">${r[2] ? '最近答對' : '最近答錯'}</span><span class="note">作答 ${r[0]} 次・答對 ${r[1]} 次${r[3] ? '・' + new Date(r[3]).toLocaleDateString() : ''}</span>`;
+}
+function detailHTML(id) {
+  if (id.startsWith('W-')) { const w = W[+id.slice(2)]; return `<div class="dt"><div class="en" style="font-size:16px"><b>${esc(w[0])}</b> <span class="note">${esc(w[1])}</span></div><div>${esc(w[2])}</div><div class="en">${esc(w[3]).replace(/\*([^*]+)\*/, '<b>$1</b>')}</div></div>`; }
+  const q = QMAP.get(id); const s = q.p ? sets[q.p] : null; let h = '<div class="dt">';
+  if (s && s.docs) { const bn = q.pt === 6 ? q.id.split('-').pop() : null; h += `<details class="pass"><summary>📄 ${esc(s.t)}</summary>${s.docs.map(([t, x]) => `<div class="dh">${esc(t)}</div>${bn ? x.replace(`<span class="blank">(${bn})</span>`, `<span class="blank cur">(${bn})</span>`) : x}`).join('')}</details>`; }
+  if (s && s.g) h += `<details class="pass"><summary>📊 圖表</summary>${s.g}</details>`;
+  if (q.ph) h += `<div class="ph">照片：${esc(q.ph.d)}</div>`;
+  if (q.q) h += `<div class="en" style="margin-bottom:6px">${esc(q.q).replace(/\n/g, '<br>')}</div>`;
+  h += `<ol class="bo">${q.o.map((o, k) => `<li class="${k === q.a ? 'ans' : ''}"><b>${L[k]}</b> <span class="en">${esc(o)}</span>${k === q.a ? ' ✓' : ''}</li>`).join('')}</ol>`;
+  h += `<div class="fb" style="margin-top:6px"><b>解析：</b>${esc(q.e)}</div>`;
+  if (s && s.au) h += `<details class="pass" style="margin-top:6px"><summary>🎧 聽力原文與中譯</summary><div class="trans en" style="padding:4px 10px">${esc(s.au.map(x => x[1]).join('\n'))}</div><div class="trans" style="padding:0 10px 8px">${esc(s.zh)}</div></details>`;
+  return h + '</div>';
+}
+function briefOf(id) {
+  if (id.startsWith('W-')) { const w = W[+id.slice(2)]; return `${w[0]} — ${w[2]}`; }
+  const q = QMAP.get(id); const s = q.p ? sets[q.p] : null;
+  const t = q.pt === 1 ? '照片：' + q.ph.d : q.pt === 6 ? `${s.t}｜${q.q}` : q.q;
+  return t.length > 90 ? t.slice(0, 90) + '…' : t;
+}
+function drawBrowse() {
+  const el = $('#browse'); const ids = filtered();
+  const wrongN = ALL_IDS.filter(id => statusOf(id) === 'wrong').length;
+  const tabs = [['wrong', `錯題本 ${wrongN}`], ['all', `全部題目 ${ALL_IDS.length}`], ['cat', '分類統計']];
+  let h = `<div class="tabs">${tabs.map(([k, t]) => `<button class="tab" data-bt="${k}" aria-pressed="${bv.tab === k}">${t}</button>`).join('')}</div>`;
+  if (bv.tab === 'cat') { el.innerHTML = h + catHTML(); return; }
+  const tags = bv.type === 'all' ? [] : [...new Set(ALL_IDS.filter(id => typeOf(id) === bv.type).map(tagOf))];
+  h += `<div class="chips" style="margin-top:10px">${BT.map(([k, t]) => `<button class="chip" data-bty="${k}" aria-pressed="${bv.type === k}">${esc(t)}</button>`).join('')}</div>`;
+  if (tags.length) h += `<div class="chips" style="margin-top:6px">${[['all', '全部分類']].concat(tags.map(t => [t, t])).map(([k, t]) => `<button class="chip sm" data-btg="${esc(k)}" aria-pressed="${bv.tag === k}">${esc(t)}</button>`).join('')}</div>`;
+  h += `<div class="row" style="margin-top:8px">${bv.tab === 'all' ? [['all', '全部'], ['wrong', '答錯'], ['right', '答對'], ['new', '未作答']].map(([k, t]) => `<button class="chip" data-bst="${k}" aria-pressed="${bv.status === k}">${t}</button>`).join('') : ''}<input id="bq" class="search" type="search" placeholder="搜尋題目、選項、解析…" value="${esc(bv.q)}"></div>`;
+  h += `<div class="note" style="margin:8px 0">共 ${ids.length} 題${bv.tab === 'wrong' ? '（最近答錯的在前面；之後答對就會自動移出錯題本）' : ''}</div>`;
+  if (!ids.length) h += `<div class="parked">${bv.tab === 'wrong' ? '錯題本是空的 🎉' : '沒有符合條件的題目'}</div>`;
+  h += `<ul class="blist">${ids.slice(0, bv.limit).map(id => `<li class="${bv.open.has(id) ? 'open' : ''}"><button class="bh" data-bid="${id}"><span class="bt">${esc(id.startsWith('W-') ? '單字・' + tagOf(id) : 'P' + QMAP.get(id).pt + '・' + tagOf(id))}</span><span class="bb en">${esc(briefOf(id))}</span><span class="bs">${recLine(id)}</span></button>${bv.open.has(id) ? detailHTML(id) + `<div class="row" style="padding:0 10px 10px"><button class="ghost sm" data-try="${id}">在小窗重做這題</button></div>` : ''}</li>`).join('')}</ul>`;
+  if (ids.length > bv.limit) h += `<button class="ghost" data-more="1" style="width:100%;margin-top:8px">顯示更多（還有 ${ids.length - bv.limit} 題）</button>`;
+  el.innerHTML = h;
+  const inp = $('#bq'); if (inp && bv.focus) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); bv.focus = false; }
+}
+function catHTML() {
+  let h = `<table class="ct"><thead><tr><th>題型／分類</th><th>題數</th><th>做過</th><th>正確率</th><th>錯題</th></tr></thead><tbody>`;
+  for (const [k, t] of TYPES) {
+    const ids = ALL_IDS.filter(id => typeOf(id) === k); if (!ids.length) continue;
+    const row = (label, list, cls, ty, tg) => { const done = list.filter(id => st.rec[id]); const n = done.reduce((a, id) => a + st.rec[id][0], 0), ok = done.reduce((a, id) => a + st.rec[id][1], 0); const wr = list.filter(id => statusOf(id) === 'wrong').length;
+      return `<tr class="${cls}" data-cty="${ty}" data-ctg="${esc(tg)}"><td>${esc(label)}</td><td>${list.length}</td><td>${done.length}</td><td>${n ? Math.round(ok / n * 100) + '%' : '–'}</td><td>${wr ? `<b style="color:var(--no)">${wr}</b>` : 0}</td></tr>`; };
+    h += row(t.replace('（耳機）', ''), ids, 'grp', k, 'all');
+    for (const tg of [...new Set(ids.map(tagOf))]) h += row('　' + tg, ids.filter(id => tagOf(id) === tg), '', k, tg);
+  }
+  return h + `</tbody></table><p class="note">點任一列，就會到「全部題目」看那一類的題目。</p>`;
+}
+$('#browse').addEventListener('click', e => {
+  const b = e.target.closest('button, tr[data-cty]'); if (!b) return; const d = b.dataset;
+  if (d.bt) { bv.tab = d.bt; bv.limit = 30; }
+  else if (d.bty) { bv.type = d.bty; bv.tag = 'all'; bv.limit = 30; }
+  else if (d.btg) { bv.tag = d.btg; bv.limit = 30; }
+  else if (d.bst) { bv.status = d.bst; bv.limit = 30; }
+  else if (d.more) bv.limit += 30;
+  else if (d.bid) { bv.open.has(d.bid) ? bv.open.delete(d.bid) : bv.open.add(d.bid); }
+  else if (d.try) { cur = makeQ(d.try); pick = null; passOpen = false; mini = false; render(); if (pipWin) pipWin.focus(); else $('#card').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  else if (d.cty) { bv.tab = 'all'; bv.type = d.cty; bv.tag = d.ctg; bv.status = 'all'; bv.limit = 30; }
+  else return;
+  drawBrowse();
+});
+$('#browse').addEventListener('input', e => { if (e.target.id === 'bq') { bv.q = e.target.value; bv.limit = 30; bv.focus = true; drawBrowse(); } });
+
+applyLook(); drawSettings(); renderStats(); parkHere(); next(); drawBrowse();
 window.__mini = { st, next, answer, openPip };
 })();
 </script>
