@@ -178,6 +178,25 @@ details.pass summary{padding:4px 8px;font-size:12px;color:var(--ink2);cursor:poi
 .ct tr[data-cty]{cursor:pointer}
 .ct tr[data-cty]:hover td{background:var(--soft)}
 .ct tr.grp td{font-weight:700;background:var(--soft)}
+/* filter bar */
+.ftabs{display:flex;gap:4px 22px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:-4px 0 14px}
+.ftab{padding:8px 0 11px;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font-size:14px;font-weight:600;color:var(--ink2)}
+.ftab:hover{color:var(--ink)}
+.ftab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--acc)}
+.flbl{font-size:12px;font-weight:600;color:var(--ink2);margin-right:4px;white-space:nowrap}
+.fcats{display:flex;flex-wrap:wrap;align-items:center;gap:2px 2px;margin:0 0 14px}
+.fcat{border:none;background:none;padding:3px 9px;border-radius:6px;font-size:12.5px;color:var(--ink2)}
+.fcat:hover{color:var(--ink);background:var(--soft)}
+.fcat[aria-pressed="true"]{color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));font-weight:600}
+.ftool{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.sbox{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;padding:0 12px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.sbox:focus-within{border-color:var(--acc);background:var(--card)}
+.sbox svg{width:16px;height:16px;fill:none;stroke:var(--ink2);stroke-width:2;stroke-linecap:round;flex:none}
+.sbox input{flex:1;border:none;background:none;outline:none;font:inherit;font-size:13.5px;color:var(--ink);min-width:0}
+.fst{display:flex;align-items:center;gap:6px}
+.fst .chips.seg .chip{padding:5px 12px}
+.fcount{font-size:12.5px;color:var(--ink2);margin:10px 0 10px}
+.fcount b{color:var(--ink)}
 /* collapsed strip */
 #card.mini .body,#card.mini .foot{display:none}
 #card.mini{min-height:0}
@@ -568,10 +587,10 @@ function drawBrowse() {
   bv = BV[page]; const el = page === 'wrong' ? $('#wrongView') : $('#bankView'); const ids = filtered();
   let h = '';
   const tags = bv.type === 'all' ? [] : [...new Set(ALL_IDS.filter(id => typeOf(id) === bv.type).map(tagOf))];
-  h += `<div class="chips">${BT.map(([k, t]) => `<button class="chip" data-bty="${k}" aria-pressed="${bv.type === k}">${esc(t)}</button>`).join('')}</div>`;
-  if (tags.length) h += `<div class="chips" style="margin-top:6px">${[['all', '全部分類']].concat(tags.map(t => [t, t])).map(([k, t]) => `<button class="chip sm" data-btg="${esc(k)}" aria-pressed="${bv.tag === k}">${esc(t)}</button>`).join('')}</div>`;
-  h += `<div class="row" style="margin-top:8px">${bv.tab === 'all' ? [['all', '全部'], ['wrong', '答錯'], ['right', '答對'], ['new', '未作答']].map(([k, t]) => `<button class="chip" data-bst="${k}" aria-pressed="${bv.status === k}">${t}</button>`).join('') : ''}<input id="bq" class="search" type="search" placeholder="搜尋題目、選項、解析…" value="${esc(bv.q)}"></div>`;
-  h += `<div class="note" style="margin:8px 0">共 ${ids.length} 題${bv.tab === 'wrong' ? '（最近答錯的在前面；之後答對就會自動移出錯題本）' : ''}</div>`;
+  h += `<div class="ftabs" role="tablist">${BT.map(([k, t]) => `<button class="ftab" role="tab" data-bty="${k}" aria-selected="${bv.type === k}">${esc(k === 'all' ? '全部' : t)}</button>`).join('')}</div>`;
+  if (tags.length) h += `<div class="fcats"><span class="flbl">分類</span>${[['all', '全部']].concat(tags.map(t => [t, t])).map(([k, t]) => `<button class="fcat" data-btg="${esc(k)}" aria-pressed="${bv.tag === k}">${esc(t)}</button>`).join('')}</div>`;
+  h += `<div class="ftool"><label class="sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="bq" type="search" placeholder="搜尋題目、選項、解析…" value="${esc(bv.q)}"></label>${bv.tab === 'all' ? `<div class="fst"><span class="flbl">狀態</span><div class="chips seg">${[['all', '全部'], ['wrong', '答錯'], ['right', '答對'], ['new', '未作答']].map(([k, t]) => `<button class="chip" data-bst="${k}" aria-pressed="${bv.status === k}">${t}</button>`).join('')}</div></div>` : ''}</div>`;
+  h += `<div class="fcount">共 <b>${ids.length}</b> 題${bv.tab === 'wrong' ? '<span>・最近答錯的在前面，之後答對就會自動移出</span>' : ''}</div>`;
   if (!ids.length) h += `<div class="empty">${bv.tab === 'wrong' ? '錯題本是空的 🎉' : '沒有符合條件的題目'}</div>`;
   h += `<ul class="blist">${ids.slice(0, bv.limit).map(id => `<li class="${bv.open.has(id) ? 'open' : ''}"><button class="bh" data-bid="${id}"><span class="bt">${esc(id.startsWith('W-') ? '單字・' + tagOf(id) : 'P' + QMAP.get(id).pt + '・' + tagOf(id))}</span><span class="bb en">${esc(briefOf(id))}</span><span class="bs">${recLine(id)}</span></button>${bv.open.has(id) ? detailHTML(id) + `<div class="row" style="padding:0 10px 10px"><button class="ghost sm" data-try="${id}">${pipWin ? '在小窗重做這題' : '到練習頁重做這題'}</button></div>` : ''}</li>`).join('')}</ul>`;
   if (ids.length > bv.limit) h += `<button class="ghost" data-more="1" style="width:100%;margin-top:8px">顯示更多（還有 ${ids.length - bv.limit} 題）</button>`;
