@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini Practice</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23596273'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h9' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style id="app-css">
+:root{--bg:#fbfaf7;--card:#ffffff;--ink:#222;--ink2:#6b6b6b;--line:#e3e0d8;--acc:#3b6fd8;--ok:#2e8b57;--no:#c0392b;--soft:#f2f0ea;--fs:14px}
+:root[data-theme="dark"]{--bg:#1e1f22;--card:#26282c;--ink:#e6e6e6;--ink2:#9a9da3;--line:#3a3d42;--acc:#7aa2f7;--ok:#5fbf86;--no:#e57373;--soft:#2e3035}
+:root[data-theme="quiet"]{--bg:#f3f3f3;--card:#f7f7f7;--ink:#3a3a3a;--ink2:#8a8a8a;--line:#dddddd;--acc:#6a6a6a;--ok:#4f7a5f;--no:#8a5a5a;--soft:#ececec}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.5 "Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+/* ---------- main page ---------- */
+.page{max-width:760px;margin:0 auto;padding:22px 18px 40px}
+.page h1{font-size:20px;margin:0 0 2px}
+.page .lead{color:var(--ink2);margin:0 0 16px;font-size:13.5px}
+.launch{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.big{padding:10px 18px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#fff;font-weight:600}
+.ghost{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.note{font-size:12.5px;color:var(--ink2)}
+.box{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;margin:12px 0}
+.box h2{font-size:14px;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--soft);font-size:12.5px}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lbl{font-size:12px;color:var(--ink2);margin:10px 0 5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stats div{background:var(--soft);border-radius:10px;padding:8px;text-align:center}
+.stats b{display:block;font-size:20px}
+.stats span{font-size:11.5px;color:var(--ink2)}
+.parked{padding:24px;text-align:center;color:var(--ink2);border:1px dashed var(--line);border-radius:12px}
+kbd{font:11px/1 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:2px 4px;background:var(--soft)}
+/* ---------- practice card (moves into the floating window) ---------- */
+#card{background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:240px;max-height:72vh;overflow:hidden}
+body.pip{background:var(--card)}
+body.pip #card{border:none;border-radius:0;height:100vh;max-height:none;min-height:0}
+.bar{display:flex;align-items:center;gap:6px;padding:5px 8px;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--ink2);flex:none}
+.bar .tag{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}
+.bar .sp{flex:1}
+.ib{border:none;background:none;padding:2px 6px;border-radius:6px;color:var(--ink2);font-size:13px;line-height:1}
+.ib:hover{background:var(--soft);color:var(--ink)}
+.body{padding:8px 10px 10px;overflow:auto;flex:1}
+.stem{margin:2px 0 8px;font-size:calc(var(--fs) + .5px)}
+.en{font-family:"Segoe UI",Arial,"Microsoft JhengHei",sans-serif}
+details.pass{margin:0 0 8px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+details.pass summary{padding:4px 8px;font-size:12px;color:var(--ink2);cursor:pointer}
+.ptext{white-space:pre-wrap;padding:4px 10px 8px;font-size:calc(var(--fs) - .5px);max-height:46vh;overflow:auto;font-family:Georgia,"Times New Roman","Microsoft JhengHei",serif}
+.dh{font-weight:700;font-size:11.5px;color:var(--ink2);padding:6px 10px 0}
+.blank{background:var(--line);border-radius:4px;padding:0 4px;font-weight:700}
+.blank.cur{background:var(--acc);color:#fff}
+.gtab{border-collapse:collapse;font-size:12px;margin:4px 8px 8px}
+.gtab td,.gtab th{border:1px solid var(--line);padding:2px 6px;text-align:left}
+.gtab caption{text-align:left;font-weight:700;padding:2px 0}
+.opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.opt{width:100%;text-align:left;display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt .k{flex:none;width:18px;height:18px;border-radius:5px;background:var(--soft);font-size:11px;display:grid;place-items:center;font-weight:700;margin-top:1px}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.opt.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 10%,var(--card))}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.hid{color:var(--ink2);font-style:italic}
+.fb{margin-top:8px;padding:7px 9px;border-radius:8px;background:var(--soft);font-size:calc(var(--fs) - 1px)}
+.fb .v{font-weight:700}
+.fb .v.ok{color:var(--ok)} .fb .v.no{color:var(--no)}
+.fb p{margin:3px 0 0}
+.trans{margin-top:5px;font-size:12px;color:var(--ink2);white-space:pre-wrap}
+.foot{display:flex;gap:6px;align-items:center;padding:6px 8px;border-top:1px solid var(--line);flex:none}
+.foot .nx{margin-left:auto;padding:4px 12px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;font-size:12.5px}
+.foot .nx:disabled{opacity:.4}
+.foot .hint{font-size:11px;color:var(--ink2)}
+.play{padding:3px 10px;border-radius:8px;border:1px solid var(--acc);background:none;color:var(--acc);font-size:12px;margin-bottom:6px}
+.ph{font-size:12.5px;padding:6px 8px;border-radius:8px;background:var(--soft);margin-bottom:6px}
+/* collapsed strip */
+#card.mini .body,#card.mini .foot{display:none}
+#card.mini{min-height:0}
+body.pip #card.mini{height:100vh;justify-content:center}
+#card.mini .bar{border-bottom:none}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <h1>多益懸浮小窗</h1>
+  <p class="lead">一次一題的多益練習。按「開啟懸浮小窗」會彈出一個永遠在最上層的小視窗，可以拖到螢幕角落，一邊做事一邊練習。</p>
+  <div class="launch"><button class="big" id="openPip">開啟懸浮小窗</button><span class="note" id="pipNote"></span></div>
+
+  <div id="home"></div>
+
+  <div class="box">
+    <h2>題型</h2>
+    <div class="chips" id="types"></div>
+    <div class="lbl">出題方式</div>
+    <div class="chips" id="modes"></div>
+    <div class="lbl">外觀</div>
+    <div class="chips" id="themes"></div>
+    <div class="lbl">字體大小</div>
+    <div class="chips" id="sizes"></div>
+  </div>
+
+  <div class="box"><h2>進度</h2><div class="stats" id="stats"></div><div class="row" style="margin-top:10px"><button class="ghost" id="reset">清除作答紀錄</button><span class="note">紀錄只存在這台電腦的瀏覽器裡。</span></div></div>
+
+  <div class="box"><h2>快捷鍵（在小窗裡）</h2><p class="note" style="margin:0"><kbd>1</kbd>–<kbd>4</kbd> 或 <kbd>A</kbd>–<kbd>D</kbd> 作答・<kbd>Enter</kbd> 下一題・<kbd>H</kbd> 收合成一條・<kbd>R</kbd> 重播聽力・<kbd>P</kbd> 展開／收起文章</p></div>
+  <p class="note">題目為依多益官方題型原創的練習題，不是 ETS 官方試題。單字題來自多益常見職場主題。</p>
+</div>
+
+<script>window.DATA = __DATA__;</script>
+<script>
+(() => {
+'use strict';
+const { questions, sets, vocab } = window.DATA;
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const L = 'ABCD';
+const KEY = 'toeic-mini-v1';
+
+/* ---------- types ---------- */
+const TYPES = [
+  ['p5g', 'Part 5 文法', q => q.i === 'p5g'],
+  ['p5v', 'Part 5 字彙', q => q.i === 'p5v'],
+  ['p6', 'Part 6 段落填空', q => q.pt === 6],
+  ['p7', 'Part 7 閱讀', q => q.pt === 7],
+  ['w', '單字', null],
+  ['p2', 'Part 2 聽力（耳機）', q => q.pt === 2],
+  ['p1', 'Part 1 聽力（耳機）', q => q.pt === 1],
+  ['p34', 'Part 3–4 聽力（耳機）', q => q.pt === 3 || q.pt === 4],
+];
+const MODES = [['mix', '智慧混合（錯題會再出現）'], ['new', '先做沒做過的'], ['wrong', '只練錯題']];
+const THEMES = [['light', '淺色'], ['quiet', '低調灰'], ['dark', '深色']];
+const SIZES = [['12px', '小'], ['13px', '中'], ['14px', '標準'], ['16px', '大']];
+
+/* ---------- state ---------- */
+const st = { types: ['p5g', 'p5v', 'w'], mode: 'mix', theme: 'light', fs: '13px', rec: {}, seen: 0, ok: 0, streak: 0, best: 0, rate: 1 };
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const applyLook = (doc = document) => { doc.documentElement.dataset.theme = st.theme; doc.documentElement.style.setProperty('--fs', st.fs); };
+
+/* ---------- vocab questions ---------- */
+const W = vocab.words;
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function wordQ(wi) {
+  const w = W[wi]; const same = shuffle(W.map((_, i) => i).filter(i => i !== wi && W[i][4] === w[4]));
+  const plain = w[3].replace(/\*/g, '');
+  if (Math.random() < .5) {
+    const o = shuffle([wi, ...same.filter(i => W[i][2] !== w[2]).slice(0, 3)]);
+    return { id: 'W-' + wi, kind: 'w', tag: '單字・' + vocab.themes[w[4]], q: `「${w[0]}」最接近哪一個意思？`, o: o.map(i => W[i][2]), a: o.indexOf(wi), e: `${w[0]}（${w[1]}）${w[2]}。例句：${plain}`, say: w[0] };
+  }
+  const sp = same.filter(i => W[i][1] === w[1]); const others = sp.concat(same.filter(i => !sp.includes(i))).slice(0, 3);
+  const o = shuffle([wi, ...others]);
+  return { id: 'W-' + wi, kind: 'w', tag: '單字填空・' + vocab.themes[w[4]], q: w[3].replace(/\*[^*]+\*/, '_____'), en: true, o: o.map(i => W[i][0]), a: o.indexOf(wi), e: `${w[0]}（${w[1]}）${w[2]}。完整句子：${plain}`, say: w[0] };
+}
+
+/* ---------- picking ---------- */
+function pool() {
+  const ids = [];
+  for (const [k, , f] of TYPES) if (st.types.includes(k)) { if (f) questions.forEach(q => { if (f(q)) ids.push(q.id); }); else W.forEach((_, i) => ids.push('W-' + i)); }
+  return ids;
+}
+const QMAP = new Map(questions.map(q => [q.id, q]));
+let recent = [];
+function pickId() {
+  let ids = pool(); if (!ids.length) return null;
+  const wrong = ids.filter(id => st.rec[id] && st.rec[id][2] === 0);
+  const fresh = ids.filter(id => !st.rec[id]);
+  let cand;
+  if (st.mode === 'wrong') cand = wrong;
+  else if (st.mode === 'new') cand = fresh.length ? fresh : ids;
+  else cand = wrong.length && Math.random() < .3 ? wrong : fresh.length && Math.random() < .75 ? fresh : ids;
+  if (!cand.length) return null;
+  const notRecent = cand.filter(id => !recent.includes(id));
+  const arr = notRecent.length ? notRecent : cand;
+  const id = arr[Math.floor(Math.random() * arr.length)];
+  recent = [id, ...recent].slice(0, Math.min(12, Math.floor(ids.length / 2)));
+  return id;
+}
+function makeQ(id) {
+  if (id.startsWith('W-')) return wordQ(+id.slice(2));
+  const q = QMAP.get(id);
+  return Object.assign({ kind: 'q', tag: `Part ${q.pt}・${q.t}`, en: true }, q);
+}
+
+/* ---------- speech (only for listening types) ---------- */
+const canSpeak = 'speechSynthesis' in window;
+function voices() { return canSpeak ? speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)) : []; }
+function speak(lines) {
+  if (!canSpeak || !lines) return;
+  speechSynthesis.cancel(); const vs = voices(); const pickV = n => vs.length ? vs[n % vs.length] : null;
+  const roles = { W: pickV(0), M: pickV(1), W2: pickV(2), M2: pickV(3), N: pickV(0) };
+  lines.forEach(([r, t]) => (t.match(/[^.!?]+[.!?]*/g) || [t]).forEach(s => { const u = new SpeechSynthesisUtterance(s.trim()); const v = roles[r]; if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US'; u.rate = .95 * st.rate; speechSynthesis.speak(u); }));
+}
+function script(q) {
+  if (q.pt === 1) return q.o.map((o, k) => ['N', `${L[k]}. ${o}`]);
+  if (q.pt === 2) return [['W', q.q], ...q.o.map((o, k) => ['M', `${L[k]}. ${o}`])];
+  if (q.p && sets[q.p].au) return sets[q.p].au;
+  return null;
+}
+
+/* ---------- card ---------- */
+const card = document.createElement('div'); card.id = 'card';
+let cur = null, pick = null, mini = false, passOpen = false, savedSize = null;
+function setMini(v) {
+  mini = v; render();
+  const w = card.ownerDocument.defaultView;
+  if (w === window) return;
+  try {
+    if (mini) { savedSize = [w.outerWidth, w.outerHeight]; w.resizeTo(Math.min(w.outerWidth, 240), w.outerHeight - w.innerHeight + 34); }
+    else if (savedSize) { w.resizeTo(savedSize[0], savedSize[1]); savedSize = null; }
+  } catch (e) {}
+}
+function next() {
+  const id = pickId(); pick = null; passOpen = false;
+  cur = id ? makeQ(id) : null;
+  render();
+  if (canSpeak) speechSynthesis.cancel();
+  const q = cur; if (q && q.kind === 'q' && q.pt <= 4) setTimeout(() => { if (cur === q) speak(script(q)); }, 250);
+}
+function passageHTML(q) {
+  const s = q.p ? sets[q.p] : null; if (!s) return '';
+  if (s.docs) {
+    const bn = q.pt === 6 ? q.id.split('-').pop() : null;
+    const body = s.docs.map(([t, x]) => `<div class="dh">${esc(t)}</div>${bn ? x.replace(`<span class="blank">(${bn})</span>`, `<span class="blank cur">(${bn})</span>`) : x}`).join('');
+    return `<details class="pass" ${passOpen ? 'open' : ''}><summary>📄 ${esc(s.t)}（P 展開／收起）</summary>${body}</details>`;
+  }
+  return s.g ? `<details class="pass" ${passOpen ? 'open' : ''}><summary>📊 圖表</summary>${s.g}</details>` : '';
+}
+function render() {
+  const total = Object.keys(st.rec).length;
+  const acc = st.seen ? Math.round(st.ok / st.seen * 100) + '%' : '–';
+  if (mini) { card.innerHTML = `<div class="bar"><span class="sp">⋯</span><button class="ib" data-a="mini" title="展開 (H)">▢</button></div>`; card.classList.add('mini'); return; }
+  let h = `<div class="bar"><span class="tag">${cur ? esc(cur.tag) : '—'}</span><span>${acc}・連對 ${st.streak}</span><span class="sp"></span><button class="ib" data-a="mini" title="收合 (H)">—</button></div>`;
+  if (!cur) { card.innerHTML = h + `<div class="body"><p class="hid">${st.mode === 'wrong' ? '目前沒有錯題，換個出題方式吧。' : '請在主頁面選至少一種題型。'}</p></div>`; card.classList.toggle('mini', mini); return; }
+  const q = cur, done = pick != null;
+  const listen = q.kind === 'q' && q.pt <= 4, hideTxt = listen && q.pt <= 2 && !done;
+  h += `<div class="body">`;
+  h += passageHTML(q);
+  if (listen) h += `<button class="play" data-a="play">▶ 播放（R）</button>`;
+  if (q.pt === 1) h += `<div class="ph">${esc(q.ph.d)}</div><div class="stem">選出最符合畫面的描述。</div>`;
+  else if (hideTxt) h += `<div class="stem hid">（聽題目，選出最適當的回應）</div>`;
+  else h += `<div class="stem ${q.en ? 'en' : ''}">${esc(q.q).replace(/\n/g, '<br>')}</div>`;
+  h += `<ol class="opts">${q.o.map((o, k) => { let c = ''; if (done) c = k === q.a ? 'right' : k === pick ? 'wrong' : 'dim';
+    return `<li><button class="opt ${c}" data-k="${k}" ${done ? 'disabled' : ''}><span class="k">${L[k]}</span><span class="${q.en || q.kind === 'q' ? 'en' : ''}">${hideTxt ? `<span class="hid">聽錄音</span>` : esc(o)}</span></button></li>`; }).join('')}</ol>`;
+  if (done) {
+    const ok = pick === q.a;
+    h += `<div class="fb"><span class="v ${ok ? 'ok' : 'no'}">${ok ? '✓ 答對' : '✗ 答錯，正解 ' + L[q.a]}</span><p>${esc(q.e)}</p>`;
+    if (listen && q.pt === 2) h += `<div class="trans en">${esc(q.q)}</div>`;
+    if (listen && q.p && sets[q.p].au) h += `<details><summary style="font-size:12px;color:var(--ink2);cursor:pointer">原文與中譯</summary><div class="trans en">${esc(sets[q.p].au.map(x => x[1]).join('\n'))}</div><div class="trans">${esc(sets[q.p].zh)}</div></details>`;
+    h += `</div>`;
+  }
+  h += `</div><div class="foot">${q.say ? `<button class="ib" data-a="say" title="發音">🔊</button>` : ''}<span class="hint">${done ? 'Enter 下一題' : '1–4 作答'}</span><button class="nx" data-a="next" ${done ? '' : ''}>${done ? '下一題' : '跳過'}</button></div>`;
+  card.innerHTML = h; card.classList.toggle('mini', mini);
+}
+function answer(k) {
+  if (!cur || pick != null || k >= cur.o.length) return;
+  pick = k; const ok = k === cur.a;
+  const r = st.rec[cur.id] = st.rec[cur.id] || [0, 0, 0]; r[0]++; if (ok) r[1]++; r[2] = ok ? 1 : 0;
+  st.seen++; if (ok) { st.ok++; st.streak++; st.best = Math.max(st.best, st.streak); } else st.streak = 0;
+  save(); render(); renderStats();
+  const fb = $('.fb', card); if (fb) fb.scrollIntoView({ block: 'nearest' });
+}
+card.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.k != null) answer(+b.dataset.k);
+  else if (b.dataset.a === 'next') next();
+  else if (b.dataset.a === 'mini') setMini(!mini);
+  else if (b.dataset.a === 'play') speak(script(cur));
+  else if (b.dataset.a === 'say') speak([['N', cur.say]]);
+});
+card.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('pass')) passOpen = e.target.open; }, true);
+function onKey(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target; if (t && /input|textarea|select/i.test(t.tagName)) return;
+  const k = e.key.toLowerCase();
+  const m = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 }[k];
+  if (m != null && !mini) { e.preventDefault(); answer(m); }
+  else if (k === 'enter') { e.preventDefault(); if (mini) setMini(false); else next(); }
+  else if (k === 'h') setMini(!mini);
+  else if (k === 'r' && cur && cur.kind === 'q' && cur.pt <= 4) speak(script(cur));
+  else if (k === 'p') { const d = $('details.pass', card); if (d) { d.open = !d.open; passOpen = d.open; } }
+}
+document.addEventListener('keydown', onKey);
+
+/* ---------- floating window ---------- */
+const home = $('#home');
+let pipWin = null;
+function parkHere() { home.innerHTML = ''; home.appendChild(card); }
+async function openPip() {
+  if (pipWin) { pipWin.focus(); return; }
+  const w = 360, h = 300;
+  let win = null, real = false;
+  if ('documentPictureInPicture' in window) {
+    try { win = await documentPictureInPicture.requestWindow({ width: w, height: h }); real = true; } catch (e) { win = null; }
+  }
+  if (!win) {
+    win = window.open('', 'toeic-mini', `width=${w},height=${h},resizable=yes`);
+    if (!win) { alert('瀏覽器擋住了彈出視窗，請允許此頁面開啟彈出視窗。'); return; }
+    win.document.title = 'Mini Practice';
+  }
+  pipWin = win;
+  const d = win.document;
+  const css = d.createElement('style'); css.textContent = $('#app-css').textContent; d.head.appendChild(css);
+  d.body.classList.add('pip'); applyLook(d);
+  d.body.appendChild(card);
+  d.addEventListener('keydown', onKey);
+  home.innerHTML = `<div class="parked">練習中：題目在懸浮小窗裡。${real ? '小窗會一直在最上層，可以拖到角落或調整大小。' : '你的瀏覽器不支援置頂小窗，這是一般彈出視窗（不會永遠在最上層）。建議改用 Edge 或 Chrome。'}<br><button class="ghost" id="backHere" style="margin-top:10px">把題目收回這裡</button></div>`;
+  $('#backHere').onclick = () => win.close();
+  win.addEventListener('pagehide', () => { pipWin = null; mini = false; savedSize = null; parkHere(); render(); }, { once: true });
+  const t = setInterval(() => { if (win.closed) { clearInterval(t); if (pipWin === win) { pipWin = null; mini = false; parkHere(); render(); } } }, 800);
+}
+$('#openPip').onclick = openPip;
+$('#pipNote').textContent = 'documentPictureInPicture' in window ? '可用：置頂小窗（Edge／Chrome）' : '這個瀏覽器不支援置頂小窗，會改用一般彈出視窗。建議用 Edge 或 Chrome 開啟。';
+
+/* ---------- settings ---------- */
+function chips(el, items, isOn, onTap) {
+  el.innerHTML = items.map(([k, t]) => `<button class="chip" data-k="${k}" aria-pressed="${isOn(k)}">${esc(t)}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; onTap(b.dataset.k); save(); drawSettings(); };
+}
+function drawSettings() {
+  chips($('#types'), TYPES, k => st.types.includes(k), k => { st.types = st.types.includes(k) ? st.types.filter(x => x !== k) : st.types.concat(k); recent = []; if (!cur || !pool().includes(cur.id)) next(); });
+  chips($('#modes'), MODES, k => st.mode === k, k => { st.mode = k; next(); });
+  chips($('#themes'), THEMES, k => st.theme === k, k => { st.theme = k; applyLook(); if (pipWin) applyLook(pipWin.document); });
+  chips($('#sizes'), SIZES, k => st.fs === k, k => { st.fs = k; applyLook(); if (pipWin) applyLook(pipWin.document); });
+}
+function renderStats() {
+  const done = Object.keys(st.rec).length, total = questions.length + W.length;
+  const wrong = Object.values(st.rec).filter(r => r[2] === 0).length;
+  $('#stats').innerHTML = `<div><b>${st.seen}</b><span>作答次數</span></div><div><b>${st.seen ? Math.round(st.ok / st.seen * 100) + '%' : '–'}</b><span>正確率</span></div><div><b>${done}/${total}</b><span>做過的題目</span></div><div><b>${wrong}</b><span>待複習錯題</span></div>`;
+}
+$('#reset').onclick = () => { if (confirm('確定要清除所有作答紀錄？')) { st.rec = {}; st.seen = 0; st.ok = 0; st.streak = 0; st.best = 0; save(); renderStats(); next(); } };
+
+applyLook(); drawSettings(); renderStats(); parkHere(); next();
+window.__mini = { st, next, answer, openPip };
+})();
+</script>
+</body>
+</html>
