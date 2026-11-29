@@ -42,3 +42,5 @@ Part 5 文法、Part 5 字彙、Part 6 段落填空、Part 7 閱讀、單字（1
 ## 原始碼
 `_source/template.html` 是程式，`_source/build.py` 會從 TOEIC-Island 的 `index.html` 抽出題庫並產生 `index.html`：
 `python build.py <TOEIC-Island 的 index.html> index.html`
+
+`_source/detail.json` 是每題的詳解；`_source/passages.json` 是排版好的閱讀文章（表格、信件標頭、對話泡泡），由 `_source/format_passages.py` 從 TOEIC-Island 的題庫原始檔產生。

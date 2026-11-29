@@ -12,6 +12,11 @@ for q in D['questions']:
         assert set(x['on']) == set(q['o']), q['id']
         d['x'] = {'zh': x['zh'], 'n': [x['on'][o] for o in q['o']]}
     qs.append(d)
+PSG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'passages.json'), encoding='utf-8'))
+for sid, docs in PSG.items():
+    s = D['sets'][sid]
+    assert len(s['docs']) == len(docs), sid
+    s['docs'] = [[old[0], new[1]] for old, new in zip(s['docs'], docs)]
 data = dict(questions=qs, sets=D['sets'], vocab=D['vocab'])
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 t = open('template.html', encoding='utf-8').read()
