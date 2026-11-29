@@ -6,11 +6,11 @@
 <title>TOEIC Mini</title>
 <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6fed'/%3E%3Crect x='5.5' y='7.5' width='21' height='17' rx='3.5' fill='%23fff'/%3E%3Crect x='5.5' y='7.5' width='21' height='4.5' rx='2' fill='%23fff'/%3E%3Cpath d='M5.5 12h21' stroke='%232f6fed' stroke-opacity='.25' stroke-width='1.2'/%3E%3Ccircle cx='9' cy='9.8' r='1' fill='%232f6fed' fill-opacity='.45'/%3E%3Ccircle cx='12' cy='9.8' r='1' fill='%232f6fed' fill-opacity='.45'/%3E%3Cpath d='M11 18.3l3.2 3.2 6.6-6.6' fill='none' stroke='%232f6fed' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style id="app-css">
-:root{--bg:#f4f5f7;--card:#ffffff;--ink:#1d2330;--ink2:#6a7282;--line:#e3e6eb;--acc:#2f6fed;--ok:#1f8a5b;--no:#c8423a;--soft:#f0f2f5;--fs:14px;--r:14px;--sh:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06)}
+:root{--ff:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;--ff-en:"Segoe UI",Arial,"Microsoft JhengHei",sans-serif;--ff-read:Georgia,"Times New Roman","Microsoft JhengHei",serif;--bg:#f4f5f7;--card:#ffffff;--ink:#1d2330;--ink2:#6a7282;--line:#e3e6eb;--acc:#2f6fed;--ok:#1f8a5b;--no:#c8423a;--soft:#f0f2f5;--fs:14px;--r:14px;--sh:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06)}
 :root[data-theme="dark"]{--bg:#17191d;--card:#212429;--ink:#e7e9ed;--ink2:#9aa1ad;--line:#33373e;--acc:#4f7fe6;--ok:#5fbf86;--no:#e57373;--soft:#2a2d33;--sh:none}
 :root[data-theme="quiet"]{--bg:#efefef;--card:#f8f8f8;--ink:#3a3a3a;--ink2:#8a8a8a;--line:#dddddd;--acc:#6a6a6a;--ok:#4f7a5f;--no:#8a5a5a;--soft:#ececec;--sh:none}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 var(--ff);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 /* ---------- app shell ---------- */
@@ -90,6 +90,16 @@ kbd{font:11px/1 ui-monospace,Consolas,monospace;border:1px solid var(--line);bor
 .sw{height:62px;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:5px;margin-bottom:6px;border:1px solid rgba(0,0,0,.06)}
 .sw i{display:block;height:8px;border-radius:4px}
 .sw .c{flex:1;border-radius:6px;padding:5px;display:flex;flex-direction:column;gap:4px}
+.fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fo{border:2px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;text-align:left}
+.fo:hover{border-color:var(--ink2)}
+.fo[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 20%,transparent)}
+.fo .pv{display:block;font-size:19px;line-height:1.35;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fo .pv2{display:block;font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+.fo .nm{font-size:12px;font-weight:600;color:var(--ink2);font-family:"Segoe UI","Microsoft JhengHei",sans-serif}
+.fcust{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.fcust input{flex:1;min-width:200px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:13.5px}
+.fcust input:focus{outline:none;border-color:var(--acc);background:var(--card)}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:13px;align-items:center}
 .keys dd{margin:0;color:var(--ink2)}
 /* stats */
@@ -206,10 +216,10 @@ body.pip #card{border:none;border-radius:0;height:100vh;max-height:none;min-heig
 .ib:hover{background:var(--soft);color:var(--ink)}
 .body{padding:8px 10px 10px;overflow:auto;flex:1}
 .stem{margin:2px 0 8px;font-size:calc(var(--fs) + .5px)}
-.en{font-family:"Segoe UI",Arial,"Microsoft JhengHei",sans-serif}
+.en{font-family:var(--ff-en)}
 details.pass{margin:0 0 8px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
 details.pass summary{padding:4px 8px;font-size:12px;color:var(--ink2);cursor:pointer}
-.ptext{white-space:pre-wrap;padding:4px 10px 8px;font-size:calc(var(--fs) - .5px);max-height:46vh;overflow:auto;font-family:Georgia,"Times New Roman","Microsoft JhengHei",serif}
+.ptext{white-space:pre-wrap;padding:4px 10px 8px;font-size:calc(var(--fs) - .5px);max-height:46vh;overflow:auto;font-family:var(--ff-read)}
 .dh{font-weight:700;font-size:11.5px;color:var(--ink2);padding:6px 10px 0}
 .blank{background:var(--line);border-radius:4px;padding:0 4px;font-weight:700}
 .blank.cur{background:var(--acc);color:#fff}
@@ -332,6 +342,7 @@ body.pip #card.mini{height:100vh;justify-content:center}
       <div class="pg-h"><div><h1>設定</h1><p>外觀、字體、小窗大小、快捷鍵與資料管理。</p></div></div>
       <div class="panel set">
         <div class="set-row"><div class="set-l"><h3>主題顏色</h3><p>整個網頁和懸浮小窗都會套用。上班時可以選「低調灰」或深色系。</p></div><div class="themes" id="themes"></div></div>
+        <div class="set-row"><div class="set-l"><h3>字型</h3><p>整個網頁和懸浮小窗都會套用。字型要電腦上有安裝才會顯示；圓體會自動從 Google Fonts 載入（需要網路）。</p></div><div><div class="fonts" id="fonts"></div><div class="fcust"><input id="fontCustom" type="text" placeholder="自訂字型：輸入電腦上已安裝的字型名稱，例如 Arial、標楷體、jf open 粉圓 2.1" spellcheck="false"><button class="ghost" id="fontApply">套用自訂字型</button></div><p class="note" id="fontMsg" style="margin:6px 0 0"></p></div></div>
         <div class="set-row"><div class="set-l"><h3>字體大小</h3><p>題目文字的大小。</p></div><div><div class="chips seg" id="sizes"></div></div></div>
         <div class="set-row"><div class="set-l"><h3>懸浮小窗大小</h3><p>下次開啟小窗時的預設大小，開啟後仍可拖曳調整。</p></div><div><div class="chips seg" id="pipsize"></div></div></div>
         <div class="set-row keys-row"><div class="set-l"><h3>快捷鍵</h3><p>在練習頁或懸浮小窗裡可以使用。</p></div><dl class="keys"><dt><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd></dt><dd>作答</dd><dt><kbd>Enter</kbd></dt><dd>下一題（收合時按下會展開）</dd><dt><kbd>H</kbd></dt><dd>收合成一條細條，只顯示「⋯」</dd><dt><kbd>P</kbd></dt><dd>展開／收起 Part 6、7 文章</dd><dt><kbd>R</kbd></dt><dd>重播聽力</dd></dl></div>
@@ -367,10 +378,36 @@ const MODES = [['mix', '智慧混合（錯題會再出現）'], ['new', '先做�
 const SIZES = [['12px', '小'], ['13px', '中'], ['14px', '標準'], ['16px', '大']];
 
 /* ---------- state ---------- */
-const st = { types: ['p5g', 'p5v', 'w'], mode: 'mix', theme: 'light', fs: '13px', rec: {}, seen: 0, ok: 0, streak: 0, best: 0, rate: 1 };
+const st = { types: ['p5g', 'p5v', 'w'], mode: 'mix', theme: 'light', font: 'default', fontCustom: '', fs: '13px', rec: {}, seen: 0, ok: 0, streak: 0, best: 0, rate: 1 };
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
-const applyLook = (doc = document) => { doc.documentElement.dataset.theme = st.theme; doc.documentElement.style.setProperty('--fs', st.fs); };
+const DEF_FF = ['"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif', '"Segoe UI",Arial,"Microsoft JhengHei",sans-serif', 'Georgia,"Times New Roman","Microsoft JhengHei",serif'];
+const ROUND = '"Huninn","jf open 粉圓 2.1","jf-openhuninn-2.1","jf open 粉圓 2.0","jf-openhuninn-2.0","Yuanti TC","圓體-繁","Arial Rounded MT Bold","Microsoft JhengHei",sans-serif';
+const SERIF = '"Times New Roman","PMingLiU","新細明體","Songti TC","Noto Serif TC",serif';
+const KAI = '"Times New Roman","DFKai-SB","標楷體","BiauKai","Kaiti TC","STKaiti",serif';
+const FONTS = [
+  ['default', '預設黑體', DEF_FF],
+  ['round', '圓體（粉圓）', [ROUND, ROUND, ROUND], 'Huninn'],
+  ['serif', '明體＋Times New Roman', [SERIF, SERIF, SERIF]],
+  ['kai', '楷體', [KAI, KAI, KAI]],
+  ['georgia', 'Georgia＋黑體', ['Georgia,"Microsoft JhengHei","PingFang TC",serif', 'Georgia,"Microsoft JhengHei",serif', 'Georgia,"Microsoft JhengHei",serif']],
+  ['system', '系統字體', ['system-ui,-apple-system,"Segoe UI","Microsoft JhengHei",sans-serif', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'system-ui,-apple-system,"Segoe UI",sans-serif']],
+  ['mono', '等寬字', ['Consolas,"Cascadia Mono",Menlo,"Microsoft JhengHei",monospace', 'Consolas,"Cascadia Mono",Menlo,monospace', 'Consolas,"Cascadia Mono",Menlo,"Microsoft JhengHei",monospace']],
+];
+const cssName = n => '"' + String(n).replace(/["\;{}<>]/g, '').trim() + '"';
+function fontStack() {
+  if (st.font === 'custom' && st.fontCustom) { const c = cssName(st.fontCustom); return [c + ',' + DEF_FF[0], c + ',' + DEF_FF[1], c + ',' + DEF_FF[2]]; }
+  return (FONTS.find(f => f[0] === st.font) || FONTS[0])[2];
+}
+function ensureWebfont(doc, fam) {
+  if (!fam || doc.getElementById('wf-' + fam)) return;
+  const l = doc.createElement('link'); l.id = 'wf-' + fam; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(fam) + '&display=swap'; doc.head.appendChild(l);
+}
+const applyLook = (doc = document) => {
+  const r = doc.documentElement; r.dataset.theme = st.theme; r.style.setProperty('--fs', st.fs);
+  const f = fontStack(); r.style.setProperty('--ff', f[0]); r.style.setProperty('--ff-en', f[1]); r.style.setProperty('--ff-read', f[2]);
+  const def = FONTS.find(x => x[0] === st.font); if (def && def[3]) ensureWebfont(doc, def[3]);
+};
 
 /* ---------- vocab questions ---------- */
 const W = vocab.words;
@@ -591,7 +628,7 @@ function go(p, push = true) {
   document.querySelectorAll('.pg').forEach(s => s.hidden = s.dataset.page !== p);
   document.querySelectorAll('.nav').forEach(b => b.dataset.go === p ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   if (push && location.hash !== '#' + p) history.replaceState(null, '', '#' + p);
-  if (p === 'wrong' || p === 'bank') drawBrowse(); else if (p === 'stats') drawStats();
+  if (p === 'wrong' || p === 'bank') drawBrowse(); else if (p === 'stats') drawStats(); else if (p === 'settings') ensureWebfont(document, 'Huninn');
   window.scrollTo(0, 0);
 }
 document.querySelector('.rail').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
@@ -609,10 +646,23 @@ function drawSettings() {
   const sum = $('#scopeSum'); if (sum) sum.textContent = (st.types.length ? TYPES.filter(t => st.types.includes(t[0])).map(t => t[1].replace('（耳機）', '')).join('、') : '未選題型') + '・' + MODES.find(m => m[0] === st.mode)[1].replace(/（.*）/, '');
   chips($('#types'), TYPES, k => st.types.includes(k), k => { st.types = st.types.includes(k) ? st.types.filter(x => x !== k) : st.types.concat(k); recent = []; if (!cur || !pool().includes(cur.id)) next(); });
   chips($('#modes'), MODES, k => st.mode === k, k => { st.mode = k; next(); });
+  $('#fonts').innerHTML = FONTS.map(([k, name, ff]) => `<button class="fo" data-font="${k}" aria-pressed="${st.font === k}"><span class="pv" style='font-family:${ff[0]}'>多益 Practice</span><span class="pv2" style='font-family:${ff[1]}'>The quick brown fox 123</span><span class="nm">${esc(name)}</span></button>`).join('')
+    + (st.fontCustom ? `<button class="fo" data-font="custom" aria-pressed="${st.font === 'custom'}"><span class="pv" style='font-family:${cssName(st.fontCustom)},${DEF_FF[0]}'>多益 Practice</span><span class="pv2" style='font-family:${cssName(st.fontCustom)},${DEF_FF[1]}'>The quick brown fox 123</span><span class="nm">自訂：${esc(st.fontCustom)}</span></button>` : '');
+  if ($('#fontCustom') && document.activeElement !== $('#fontCustom')) $('#fontCustom').value = st.fontCustom || '';
   chips($('#sizes'), SIZES, k => st.fs === k, k => { st.fs = k; relook(); });
   chips($('#pipsize'), PIPS.map(p => [p[0], p[1]]), k => st.pip === k, k => { st.pip = k; });
   $('#themes').innerHTML = THEME_DEFS.map(([k, name, c]) => `<button class="th" data-th="${k}" aria-pressed="${st.theme === k}"><div class="sw" style="background:${c.bg}"><i style="width:45%;background:${c.acc}"></i><div class="c" style="background:${c.card};border:1px solid ${c.line}"><i style="width:80%;background:${c.line}"></i><i style="width:55%;background:${c.soft === c.card ? c.line : c.soft}"></i></div></div>${esc(name)}</button>`).join('');
 }
+$('#fonts').addEventListener('click', e => { const b = e.target.closest('[data-font]'); if (!b) return; st.font = b.dataset.font; save(); relook(); drawSettings(); fontMsg(''); });
+function fontInstalled(name) { try { return document.fonts.check(`16px ${cssName(name)}`) && (() => { const c = document.createElement('canvas').getContext('2d'); const w = f => { c.font = `32px ${f}`; return c.measureText('多益 Practice mmmWWW 123').width; }; return w(`${cssName(name)},monospace`) !== w('monospace') || w(`${cssName(name)},serif`) !== w('serif'); })(); } catch (e) { return true; } }
+const fontMsg = t => { $('#fontMsg').textContent = t; };
+function applyCustomFont() {
+  const v = $('#fontCustom').value.trim(); if (!v) { fontMsg('請先輸入字型名稱'); return; }
+  st.fontCustom = v; st.font = 'custom'; save(); relook(); drawSettings();
+  fontMsg(fontInstalled(v) ? `已套用「${v}」` : `已套用「${v}」，但這台電腦好像沒有安裝這個字型，所以會先用預設字型顯示`);
+}
+$('#fontApply').onclick = applyCustomFont;
+$('#fontCustom').addEventListener('keydown', e => { if (e.key === 'Enter') applyCustomFont(); });
 $('#themes').addEventListener('click', e => { const b = e.target.closest('[data-th]'); if (!b) return; st.theme = b.dataset.th; save(); relook(); drawSettings(); });
 $('#aboutTxt').textContent = `題目為依多益官方題型原創的練習題，不是 ETS 官方試題。共 ${questions.length} 題與 ${W.length} 個高頻單字。`;
 function renderStats() {
