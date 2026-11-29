@@ -292,6 +292,23 @@ details.pass summary{padding:4px 8px;font-size:12px;color:var(--ink2);cursor:poi
 .fst .chips.seg .chip{padding:5px 12px}
 .fcount{font-size:12.5px;color:var(--ink2);margin:10px 0 10px}
 .fcount b{color:var(--ink)}
+.xp{margin-top:10px;border-radius:10px;background:var(--soft);padding:2px 10px 8px;font-size:calc(var(--fs) - .5px)}
+.xp-v{font-weight:700;padding:7px 0 2px}
+.xp-v.ok{color:var(--ok)} .xp-v.no{color:var(--no)}
+.xp-s{padding:7px 0 2px;border-top:1px dashed var(--line)}
+.xp-v + .xp-s{border-top:none}
+.xp-h{font-size:11.5px;font-weight:700;color:var(--ink2);margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.xp-tag{font-weight:600;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));border-radius:5px;padding:0 6px}
+.xp-zh{color:var(--ink2);margin-top:2px}
+.xp b{color:var(--acc)}
+.xp-o{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.xp-o li{display:flex;gap:8px;align-items:flex-start}
+.blist .xp-o li,.blist .xp-o li:hover{border:none;background:none;border-radius:0}
+.xp-o li > b{flex:none;width:18px;height:18px;border-radius:5px;background:var(--card);color:var(--ink2);font-size:11px;display:grid;place-items:center;margin-top:1px}
+.xp-o li.r > b{background:var(--ok);color:#fff}
+.xp-o li.w > b{background:var(--no);color:#fff}
+.xp-o li small{display:block;color:var(--ink2);font-size:calc(var(--fs) - 1.5px)}
+.xp-o li.r .en{color:var(--ok);font-weight:600}
 /* collapsed strip */
 #card.mini .body,#card.mini .foot{display:none}
 #card.mini{min-height:0}
@@ -417,11 +434,11 @@ function wordQ(wi) {
   const plain = w[3].replace(/\*/g, '');
   if (Math.random() < .5) {
     const o = shuffle([wi, ...same.filter(i => W[i][2] !== w[2]).slice(0, 3)]);
-    return { id: 'W-' + wi, kind: 'w', tag: '單字・' + vocab.themes[w[4]], q: `「${w[0]}」最接近哪一個意思？`, o: o.map(i => W[i][2]), a: o.indexOf(wi), e: `${w[0]}（${w[1]}）${w[2]}。例句：${plain}`, say: w[0] };
+    return { id: 'W-' + wi, kind: 'w', wk: 'mean', oi: o, wi, tag: '單字・' + vocab.themes[w[4]], q: `「${w[0]}」最接近哪一個意思？`, o: o.map(i => W[i][2]), a: o.indexOf(wi), e: `${w[0]}（${w[1]}）的意思是「${w[2]}」。`, ex: plain };
   }
   const sp = same.filter(i => W[i][1] === w[1]); const others = sp.concat(same.filter(i => !sp.includes(i))).slice(0, 3);
   const o = shuffle([wi, ...others]);
-  return { id: 'W-' + wi, kind: 'w', tag: '單字填空・' + vocab.themes[w[4]], q: w[3].replace(/\*[^*]+\*/, '_____'), en: true, o: o.map(i => W[i][0]), a: o.indexOf(wi), e: `${w[0]}（${w[1]}）${w[2]}。完整句子：${plain}`, say: w[0] };
+  return { id: 'W-' + wi, kind: 'w', wk: 'fill', oi: o, wi, tag: '單字填空・' + vocab.themes[w[4]], q: w[3].replace(/\*[^*]+\*/, '_____'), en: true, o: o.map(i => W[i][0]), a: o.indexOf(wi), e: `空格要填 ${w[0]}（${w[1]}）「${w[2]}」，句子才通順。`, ex: plain };
 }
 
 /* ---------- picking ---------- */
@@ -497,6 +514,29 @@ function passageHTML(q) {
   }
   return s.g ? `<details class="pass" ${passOpen ? 'open' : ''}><summary>📊 圖表</summary>${s.g}</details>` : '';
 }
+function fullSentence(q) {
+  const ans = esc(q.o[q.a]);
+  if (q.kind === 'w') return esc(q.ex).replace(new RegExp(esc(W[q.wi][0]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), m => `<b>${m}</b>`);
+  if (q.pt === 5 && q.q.includes('-------')) return esc(q.q).replace('-------', `<b>${ans}</b>`);
+  return '';
+}
+function optNotes(q) {
+  if (q.x) return q.x.n;
+  if (q.kind === 'w') return q.oi.map(i => q.wk === 'mean' ? `「${W[i][2]}」是 ${W[i][0]} 的意思` : `${W[i][0]}（${W[i][1]}）${W[i][2]}`);
+  return null;
+}
+function xpHTML(q, pick, review) {
+  const ok = pick === q.a, notes = optNotes(q), full = fullSentence(q), s = q.p ? sets[q.p] : null;
+  let h = `<div class="xp">`;
+  if (!review) h += `<div class="xp-v ${ok ? 'ok' : 'no'}">${ok ? '✓ 答對了' : `✗ 答錯了，正解是 ${L[q.a]}`}</div>`;
+  if (full) h += `<div class="xp-s"><div class="xp-h">完整句子</div><div class="en">${full}</div>${q.x ? `<div class="xp-zh">${esc(q.x.zh)}</div>` : ''}</div>`;
+  else if (q.x) h += `<div class="xp-s"><div class="xp-h">句意</div><div class="xp-zh">${esc(q.x.zh)}</div></div>`;
+  h += `<div class="xp-s"><div class="xp-h">解析<span class="xp-tag">${esc(q.kind === 'w' ? q.tag : (q.t || ''))}</span></div><div>${esc(q.e)}</div></div>`;
+  if (notes) h += `<div class="xp-s"><div class="xp-h">選項分析</div><ul class="xp-o">${q.o.map((o, k) => `<li class="${k === q.a ? 'r' : k === pick ? 'w' : ''}"><b>${L[k]}</b><span><span class="en">${esc(o)}</span>${k === q.a ? ' ✓' : k === pick ? ' ✗' : ''}<small>${esc(notes[k])}</small></span></li>`).join('')}</ul></div>`;
+  if (q.kind === 'q' && q.pt === 2) h += `<div class="xp-s"><div class="xp-h">聽力原文</div><div class="en">Q: ${esc(q.q)}</div>${q.o.map((o, k) => `<div class="en">(${L[k]}) ${esc(o)}</div>`).join('')}</div>`;
+  if (s && s.au) h += `<div class="xp-s"><div class="xp-h">聽力原文與中譯</div><div class="en" style="white-space:pre-wrap">${esc(s.au.map(x => x[1]).join('\n'))}</div><div class="xp-zh">${esc(s.zh)}</div></div>`;
+  return h + `</div>`;
+}
 function render() {
   const total = Object.keys(st.rec).length;
   const acc = st.seen ? Math.round(st.ok / st.seen * 100) + '%' : '–';
@@ -513,14 +553,8 @@ function render() {
   else h += `<div class="stem ${q.en ? 'en' : ''}">${esc(q.q).replace(/\n/g, '<br>')}</div>`;
   h += `<ol class="opts">${q.o.map((o, k) => { let c = ''; if (done) c = k === q.a ? 'right' : k === pick ? 'wrong' : 'dim';
     return `<li><button class="opt ${c}" data-k="${k}" ${done ? 'disabled' : ''}><span class="k">${L[k]}</span><span class="${q.en || q.kind === 'q' ? 'en' : ''}">${hideTxt ? `<span class="hid">聽錄音</span>` : esc(o)}</span></button></li>`; }).join('')}</ol>`;
-  if (done) {
-    const ok = pick === q.a;
-    h += `<div class="fb"><span class="v ${ok ? 'ok' : 'no'}">${ok ? '✓ 答對' : '✗ 答錯，正解 ' + L[q.a]}</span><p>${esc(q.e)}</p>`;
-    if (listen && q.pt === 2) h += `<div class="trans en">${esc(q.q)}</div>`;
-    if (listen && q.p && sets[q.p].au) h += `<details><summary style="font-size:12px;color:var(--ink2);cursor:pointer">原文與中譯</summary><div class="trans en">${esc(sets[q.p].au.map(x => x[1]).join('\n'))}</div><div class="trans">${esc(sets[q.p].zh)}</div></details>`;
-    h += `</div>`;
-  }
-  h += `</div><div class="foot">${q.say ? `<button class="ib" data-a="say" title="發音">🔊</button>` : ''}<span class="hint">${done ? 'Enter 下一題' : '1–4 作答'}</span><button class="nx" data-a="next" ${done ? '' : ''}>${done ? '下一題' : '跳過'}</button></div>`;
+  if (done) h += xpHTML(q, pick);
+  h += `</div><div class="foot"><span class="hint">${done ? 'Enter 下一題' : '1–4 作答'}</span><button class="nx" data-a="next" ${done ? '' : ''}>${done ? '下一題' : '跳過'}</button></div>`;
   card.innerHTML = h; card.classList.toggle('mini', mini);
 }
 function answer(k) {
@@ -725,9 +759,8 @@ function detailHTML(id) {
   if (s && s.g) h += `<details class="pass"><summary>📊 圖表</summary>${s.g}</details>`;
   if (q.ph) h += `<div class="ph">照片：${esc(q.ph.d)}</div>`;
   if (q.q) h += `<div class="en" style="margin-bottom:6px">${esc(q.q).replace(/\n/g, '<br>')}</div>`;
-  h += `<ol class="bo">${q.o.map((o, k) => `<li class="${k === q.a ? 'ans' : ''}"><b>${L[k]}</b> <span class="en">${esc(o)}</span>${k === q.a ? ' ✓' : ''}</li>`).join('')}</ol>`;
-  h += `<div class="fb" style="margin-top:6px"><b>解析：</b>${esc(q.e)}</div>`;
-  if (s && s.au) h += `<details class="pass" style="margin-top:6px"><summary>🎧 聽力原文與中譯</summary><div class="trans en" style="padding:4px 10px">${esc(s.au.map(x => x[1]).join('\n'))}</div><div class="trans" style="padding:0 10px 8px">${esc(s.zh)}</div></details>`;
+  if (!q.x) h += `<ol class="bo">${q.o.map((o, k) => `<li class="${k === q.a ? 'ans' : ''}"><b>${L[k]}</b> <span class="en">${esc(o)}</span>${k === q.a ? ' ✓' : ''}</li>`).join('')}</ol>`;
+  h += xpHTML(Object.assign({ kind: 'q' }, q), -1, true);
   return h + '</div>';
 }
 function briefOf(id) {

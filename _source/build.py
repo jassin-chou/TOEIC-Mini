@@ -3,7 +3,15 @@ src = open(sys.argv[1], encoding='utf-8').read()
 m = re.search(r'<script>window\.DATA=(.*?);</script>', src, re.S)
 D = json.loads(m.group(1).replace('<\\/', '</'))
 keep = ['id', 'i', 'pt', 't', 'q', 'o', 'a', 'e', 'p', 'ph']
-qs = [{k: q[k] for k in keep if k in q} for q in D['questions']]
+DET = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'detail.json'), encoding='utf-8'))
+qs = []
+for q in D['questions']:
+    d = {k: q[k] for k in keep if k in q}
+    x = DET.get(q['id'])
+    if x:
+        assert set(x['on']) == set(q['o']), q['id']
+        d['x'] = {'zh': x['zh'], 'n': [x['on'][o] for o in q['o']]}
+    qs.append(d)
 data = dict(questions=qs, sets=D['sets'], vocab=D['vocab'])
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 t = open('template.html', encoding='utf-8').read()

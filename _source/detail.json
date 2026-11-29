@@ -1,0 +1,1595 @@
+{
+"P5G-01": {
+"zh": "行銷團隊提出了一份拓展東南亞市場的全面性提案。",
+"on": {
+"comprehensive": "形容詞「全面的」，放在冠詞和名詞之間修飾 proposal",
+"comprehensively": "副詞「全面地」，不能修飾名詞",
+"comprehend": "動詞「理解」，冠詞後不能接動詞",
+"comprehension": "名詞「理解力」，語意不通，也不能修飾 proposal"
+}
+},
+"P5G-02": {
+"zh": "Patel 女士會在每份費用報告送到財務部之前仔細審閱。",
+"on": {
+"carefully": "副詞「仔細地」，修飾動詞 reviews",
+"careful": "形容詞「小心的」，不能修飾動詞",
+"care": "名詞／動詞「照顧」，放在這裡沒有文法功能",
+"carefulness": "名詞「謹慎」，主詞後面不能直接接名詞"
+}
+},
+"P5G-03": {
+"zh": "新軟體大幅提升了我們客服人員的生產力。",
+"on": {
+"productivity": "名詞「生產力」，the ... of 中間需要名詞",
+"productive": "形容詞「有生產力的」，後面缺名詞",
+"productively": "副詞「有成效地」，不能當受詞",
+"produce": "動詞「生產」，the 後面不能接動詞原形"
+}
+},
+"P5G-04": {
+"zh": "應徵者必須在 3 月 15 日前以電子郵件方式提交履歷。",
+"on": {
+"electronically": "副詞「以電子方式」，修飾 submit 這個動作",
+"electronic": "形容詞「電子的」，後面沒有名詞可修飾",
+"electronics": "名詞「電子產品」，語意不合",
+"electron": "名詞「電子」，語意不合"
+}
+},
+"P5G-05": {
+"zh": "因為大雨，戶外音樂會已無限期延後。",
+"on": {
+"indefinitely": "副詞「無限期地」，修飾被動動詞 has been postponed",
+"indefinite": "形容詞「不確定的」，句尾不能用形容詞修飾動詞",
+"definite": "形容詞「明確的」，詞性和語意都不對",
+"definition": "名詞「定義」，語意不通"
+}
+},
+"P5G-06": {
+"zh": "這家飯店友善的員工和便利的地點，讓它很受商務旅客青睞。",
+"on": {
+"attractive": "形容詞「有吸引力的」，make + 受詞 + 形容詞",
+"attraction": "名詞「景點；吸引力」，make it attraction 不通順",
+"attract": "動詞「吸引」，make it 後面不接原形動詞表示此意",
+"attractively": "副詞，不能當受詞補語"
+}
+},
+"P5G-07": {
+"zh": "所有員工都必須參加週五下午的安全說明會。",
+"on": {
+"orientation": "名詞「說明會、訓練」，safety orientation 是複合名詞",
+"orient": "動詞「使適應」，冠詞 the 後不能接動詞",
+"oriented": "形容詞「以……為導向的」，後面缺名詞",
+"orientate": "動詞，同 orient"
+}
+},
+"P5G-08": {
+"zh": "執行長的演講在年度股東會上受到股東熱烈的回響。",
+"on": {
+"enthusiastically": "副詞「熱烈地」，放在 was 和 received 之間修飾動詞",
+"enthusiastic": "形容詞「熱情的」，不能修飾過去分詞動作",
+"enthusiasm": "名詞「熱情」，was enthusiasm received 不合文法",
+"enthusiast": "名詞「愛好者」，語意不合"
+}
+},
+"P5G-09": {
+"zh": "因為設計輕巧，這台新筆電很受常出差的人歡迎。",
+"on": {
+"lightweight": "形容詞「輕量的」，修飾名詞 design",
+"lightly": "副詞「輕輕地」，不能修飾名詞",
+"lighten": "動詞「減輕」，所有格後不能接動詞",
+"lightness": "名詞「輕盈」，兩個名詞並排語意不通"
+}
+},
+"P5G-10": {
+"zh": "Kim 先生因為對這次合併成功的貢獻而受到稱讚。",
+"on": {
+"contribution": "名詞「貢獻」，contribution to 是固定用法",
+"contribute": "動詞「貢獻」，所有格 his 後要接名詞",
+"contributed": "過去式／過去分詞，不能接在所有格後當名詞",
+"contributor": "名詞「貢獻者」，指人，語意不合"
+}
+},
+"P5G-11": {
+"zh": "請在寄給客戶之前，確認文件都是正確的。",
+"on": {
+"accurate": "形容詞「正確的」，be 動詞後當主詞補語",
+"accurately": "副詞，不能當 be 動詞的補語",
+"accuracy": "名詞「正確性」，documents are accuracy 語意不通",
+"accurateness": "名詞，同上，且非常用字"
+}
+},
+"P5G-12": {
+"zh": "公司計劃為釜山工廠招聘大約 200 名新員工。",
+"on": {
+"approximately": "副詞「大約」，修飾數字 200",
+"approximate": "形容詞「大約的」，不能直接修飾數字",
+"approximation": "名詞「近似值」，詞性不合",
+"approximated": "過去分詞，語意不合"
+}
+},
+"P5G-13": {
+"zh": "到下個月新經理上任時，團隊將已完成季報。",
+"on": {
+"will have completed": "未來完成式：By the time + 未來時間，表示到那時已完成",
+"completes": "現在簡單式，沒有表達「到時已完成」",
+"has completed": "現在完成式，以現在為基準，與未來時間點不合",
+"completed": "過去式，與 next month 矛盾"
+}
+},
+"P5G-14": {
+"zh": "Lopez 女士已經在這家公司工作超過十年。",
+"on": {
+"has worked": "現在完成式：for + 一段時間，從過去持續到現在",
+"works": "現在簡單式，不能搭配 for more than ten years 表持續",
+"is working": "現在進行式，表示當下正在做，不強調持續十年",
+"will work": "未來式，與已經工作十年的語意矛盾"
+}
+},
+"P5G-15": {
+"zh": "如果貨物到週四還沒送達，我們會聯絡供應商。",
+"on": {
+"does not arrive": "條件句 if 用現在式表未來",
+"will not arrive": "if 子句中不用 will 表未來",
+"did not arrive": "過去式，與未來情境不合",
+"has not been arrived": "arrive 是不及物動詞，沒有被動語態"
+}
+},
+"P5G-16": {
+"zh": "董事會在昨天的會議上通過了預算提案。",
+"on": {
+"approved": "過去式，搭配明確過去時間 yesterday",
+"approves": "現在式，與 yesterday 矛盾",
+"has approved": "現在完成式不能搭配明確的過去時間",
+"will approve": "未來式，與 yesterday 矛盾"
+}
+},
+"P5G-17": {
+"zh": "此刻，維修人員正在檢查三樓的空調系統。",
+"on": {
+"is inspecting": "現在進行式，Right now 表示正在進行",
+"inspects": "現在簡單式表習慣，不符合「此刻」",
+"inspected": "過去式，與 right now 矛盾",
+"has inspected": "現在完成式表已完成，不符合「正在」"
+}
+},
+"P5G-18": {
+"zh": "合約一簽訂，工程就會開始。",
+"on": {
+"is": "As soon as 時間子句用現在式表未來：is signed",
+"will be": "時間子句中不用 will",
+"was": "過去式，與未來情境不合",
+"being": "being 缺少 be 動詞，句子不完整"
+}
+},
+"P5G-19": {
+"zh": "自從新政策實施以來，客訴減少了 30%。",
+"on": {
+"have decreased": "現在完成式：Since + 過去時間點",
+"decrease": "現在簡單式，不搭配 since",
+"decreased": "過去式不搭配 since 表示持續到現在",
+"are decreasing": "現在進行式，不搭配 since 表結果"
+}
+},
+"P5G-20": {
+"zh": "Chen 先生收到我們公司的工作邀約時，正住在東京。",
+"on": {
+"was living": "過去進行式：過去某時刻正在進行的動作",
+"lives": "現在式，與過去事件不合",
+"has lived": "現在完成式，與 when he received（過去）不合",
+"will be living": "未來進行式，時態矛盾"
+}
+},
+"P5G-21": {
+"zh": "根據新聞稿，新分公司將於明年春天開幕。",
+"on": {
+"will open": "未來式，next spring 是未來時間",
+"opened": "過去式，與 next spring 矛盾",
+"has opened": "現在完成式，與未來時間矛盾",
+"had opened": "過去完成式，與未來時間矛盾"
+}
+},
+"P5G-22": {
+"zh": "加入 Kessler 公司之前，Ortiz 女士當了六年顧問。",
+"on": {
+"had worked": "過去完成式：在過去另一件事之前已經發生",
+"has worked": "現在完成式，以現在為基準，不合",
+"works": "現在式，與過去經歷不合",
+"will have worked": "未來完成式，時態矛盾"
+}
+},
+"P5G-23": {
+"zh": "今年的年度業務會議將在新加坡舉行。",
+"on": {
+"will be held": "未來式被動：會議是「被舉辦」",
+"will hold": "主動語態，會議不會自己舉辦東西，且缺受詞",
+"is holding": "主動進行式，語態錯誤",
+"holds": "主動現在式，語態錯誤"
+}
+},
+"P5G-24": {
+"zh": "所有訪客都被要求在前台登記。",
+"on": {
+"are asked": "被動語態：訪客「被要求」",
+"ask": "主動語態，visitors ask to sign in 語意不同且不自然",
+"asking": "V-ing 缺少 be 動詞，句子沒有動詞",
+"have asked": "主動完成式，語意變成訪客要求別人"
+}
+},
+"P5G-25": {
+"zh": "損壞的物品上週已被退回倉庫檢查。",
+"on": {
+"were returned": "過去式被動，搭配 last week",
+"returned": "主動語態，物品不會自己退回",
+"have returned": "主動現在完成式，語態錯且不搭配 last week",
+"were returning": "過去進行式主動，語態錯誤"
+}
+},
+"P5G-26": {
+"zh": "Nakamura 女士因表現傑出而獲頒年度最佳員工獎。",
+"on": {
+"was given": "被動：她「被給予」獎項，give 雙受詞的被動",
+"gave": "主動：變成她頒獎給別人",
+"was giving": "主動進行式，語意不合",
+"has given": "主動完成式，語意變成她頒獎"
+}
+},
+"P5G-27": {
+"zh": "大廳整修應該在月底前完成。",
+"on": {
+"should be completed": "情態助動詞＋被動：should be completed",
+"should complete": "主動語態，整修不會自己完成東西",
+"should completing": "should 後要接原形動詞",
+"should have completing": "結構錯誤"
+}
+},
+"P5G-28": {
+"zh": "新產品系列在歐洲很受消費者歡迎。",
+"on": {
+"been received": "現在完成式被動 has been received",
+"received": "主動語態，產品不會主動接受",
+"receiving": "has receiving 不合文法",
+"be received": "has be 不合文法"
+}
+},
+"P5G-29": {
+"zh": "每位應徵者都必須提供兩封推薦信。",
+"on": {
+"is": "Each 是單數主詞，用 is",
+"are": "複數動詞，主詞 Each 是單數",
+"were": "過去式複數，數和時態都不合",
+"have been": "複數完成式，主詞單數不合"
+}
+},
+"P5G-30": {
+"zh": "核准廠商名單每季更新一次。",
+"on": {
+"is": "主詞是 The list（單數），用 is",
+"are": "複數動詞，被 vendors 誤導",
+"were": "過去式複數，數和時態都不合",
+"have": "have 後面接 updated 變主動，語意不合"
+}
+},
+"P5G-31": {
+"zh": "經理和助理們都不知道行程變更了。",
+"on": {
+"were": "Neither A nor B 動詞跟 B（assistants）一致：複數 were",
+"was": "單數 was，與 assistants 不一致",
+"is": "單數現在式，數不一致",
+"has been": "單數完成式，數不一致"
+}
+},
+"P5G-32": {
+"zh": "許多員工自願幫忙慈善活動。",
+"on": {
+"have": "A number of + 複數名詞 = 許多，接複數 have",
+"has": "單數 has，A number of 要接複數",
+"is": "is volunteered 結構錯誤",
+"was": "was volunteered 結構錯誤"
+}
+},
+"P5G-33": {
+"zh": "線上訂單的數量在過去一年穩定成長。",
+"on": {
+"has": "The number of 主詞是 number（單數），用 has",
+"have": "複數 have，被 orders 誤導",
+"are": "are risen 不合文法",
+"were": "were risen 不合文法"
+}
+},
+"P5G-34": {
+"zh": "公司決定把總部搬到更大的大樓。",
+"on": {
+"to move": "decide + to V",
+"moving": "decide 不接 V-ing",
+"move": "缺少 to",
+"moved": "過去式不能接在 decided 後"
+}
+},
+"P5G-35": {
+"zh": "你介意關窗嗎？這裡有點冷。",
+"on": {
+"closing": "mind + V-ing",
+"to close": "mind 不接 to V",
+"close": "原形動詞不能接在 mind 後",
+"closed": "過去分詞，結構錯誤"
+}
+},
+"P5G-36": {
+"zh": "我們期待在下週的產品發表會上見到您。",
+"on": {
+"seeing": "look forward to 的 to 是介系詞，接 V-ing",
+"see": "to 是介系詞，不接原形",
+"saw": "過去式不合",
+"be seen": "被動語意不合"
+}
+},
+"P5G-37": {
+"zh": "Brown 先生建議把會議延到所有組員都有空的時候。",
+"on": {
+"postponing": "suggest + V-ing",
+"to postpone": "suggest 不接 to V",
+"postpone": "原形動詞不能直接接在 suggested 後",
+"postponed": "過去分詞，結構錯誤"
+}
+},
+"P5G-38": {
+"zh": "這個訓練課程的目的是幫助新進員工了解公司流程。",
+"on": {
+"to help": "be designed to V：目的是要……",
+"helping": "be designed helping 不合文法",
+"helped": "過去分詞，結構錯誤",
+"help": "缺少 to"
+}
+},
+"P5G-39": {
+"zh": "Alvarez 女士致力於為每位客戶提供高品質的服務。",
+"on": {
+"providing": "be committed to 的 to 是介系詞，接 V-ing",
+"provide": "to 是介系詞，不接原形動詞",
+"provided": "過去分詞不合",
+"be provided": "被動語意不合"
+}
+},
+"P5G-40": {
+"zh": "建議顧客保留收據，以便可能需要退貨。",
+"on": {
+"to keep": "be encouraged to V",
+"keeping": "encourage 的被動後不接 V-ing",
+"keep": "缺少 to",
+"kept": "過去分詞不合"
+}
+},
+"P5G-41": {
+"zh": "問卷的詳細結果將在週一的會議上公布。",
+"on": {
+"detailed": "過去分詞當形容詞「詳細的」，修飾 results",
+"detailing": "現在分詞表主動「正在詳述」，語意不合",
+"detail": "名詞，the detail results 不自然",
+"details": "名詞複數，兩個名詞並排不通"
+}
+},
+"P5G-42": {
+"zh": "前往首爾的旅客請到 12 號登機門。",
+"on": {
+"traveling": "現在分詞表主動：旅客「正前往」",
+"traveled": "過去分詞表被動，語意不合",
+"travel": "原形動詞，句子會有兩個動詞",
+"travels": "第三人稱單數動詞，句子會有兩個動詞"
+}
+},
+"P5G-43": {
+"zh": "研究團隊準備的報告包含幾個有用的建議。",
+"on": {
+"prepared": "過去分詞表被動：報告「被準備」",
+"preparing": "現在分詞表主動，報告不會準備東西",
+"prepares": "動詞，會造成句子有兩個動詞",
+"to prepare": "不定詞表目的，語意不合"
+}
+},
+"P5G-44": {
+"zh": "員工覺得新的排班系統非常令人困惑。",
+"on": {
+"confusing": "-ing 形容詞「令人困惑的」，形容事物",
+"confused": "-ed 形容詞「感到困惑的」，用來形容人",
+"confuse": "動詞原形，不能當受詞補語",
+"confusion": "名詞「困惑」，語意不合"
+}
+},
+"P5G-45": {
+"zh": "仔細讀完說明後，Cho 女士在一小時內組好了架子。",
+"on": {
+"Having read": "完成式分詞構句，表示「先讀完」，主動",
+"Read": "原形動詞開頭會變成命令句",
+"Being read": "被動分詞，Cho 女士是主動讀的",
+"To have been read": "被動完成不定詞，語態錯誤"
+}
+},
+"P5G-46": {
+"zh": "對產品不滿意的顧客可在 30 天內退貨。",
+"on": {
+"dissatisfied": "過去分詞「感到不滿意的」，修飾人",
+"dissatisfying": "現在分詞「令人不滿的」，用在事物",
+"dissatisfy": "原形動詞，會造成兩個動詞",
+"dissatisfaction": "名詞，不能修飾 customers"
+}
+},
+"P5G-47": {
+"zh": "設計這座新橋的工程師將在研討會上演講。",
+"on": {
+"who": "先行詞是人，關代當主詞用 who",
+"whom": "whom 是受格，子句缺的是主詞",
+"which": "which 用於事物",
+"whose": "whose 後面要接名詞"
+}
+},
+"P5G-48": {
+"zh": "上個月整修過的會議室可容納 80 人。",
+"on": {
+"which": "非限定子句（逗號後）、先行詞是物：which",
+"that": "逗號後不能用 that",
+"who": "who 用於人",
+"what": "what 不能有先行詞"
+}
+},
+"P5G-49": {
+"zh": "我們需要雇一位作品集裡有包裝設計專案的設計師。",
+"on": {
+"whose": "所有格關代 whose，後接名詞 portfolio",
+"who": "who 後面不接名詞",
+"which": "which 用於事物",
+"whom": "whom 是受格，後面不接名詞"
+}
+},
+"P5G-50": {
+"zh": "這就是我們公司最初創立時的辦公大樓。",
+"on": {
+"where": "子句完整，缺地點，用關係副詞 where",
+"which": "which 需要子句缺主詞或受詞",
+"who": "who 用於人",
+"what": "what 不能有先行詞"
+}
+},
+"P5G-51": {
+"zh": "提出最佳設計的人將獲得 500 美元獎金。",
+"on": {
+"Whoever": "Whoever = 任何……的人，引導名詞子句當主詞",
+"Whom": "受格，不能當主詞",
+"Who's": "Who is 的縮寫，文法不通",
+"Anyone": "Anyone 後面還需要 who"
+}
+},
+"P5G-52": {
+"zh": "請告訴我你簡報需要什麼，我會準備。",
+"on": {
+"what": "what = the thing that，引導名詞子句且缺受詞",
+"that": "that 子句必須完整，這裡缺受詞",
+"which": "which 需要先行詞",
+"who": "who 用於人"
+}
+},
+"P5G-53": {
+"zh": "雖然天氣不好，戶外活動的出席率仍然很高。",
+"on": {
+"Although": "連接詞「雖然」，接子句且前後語意相反",
+"Despite": "介系詞，後面不能接子句",
+"Because": "因果關係，語意相反不合",
+"However": "副詞，不能連接兩個子句"
+}
+},
+"P5G-54": {
+"zh": "請填寫表單，以便將您加入郵寄名單。",
+"on": {
+"so that": "表目的「以便」",
+"even though": "「即使」，語意不合",
+"unless": "「除非」，語意不合",
+"whereas": "「然而（對比）」，語意不合"
+}
+},
+"P5G-55": {
+"zh": "除非變更密碼，否則你將無法登入系統。",
+"on": {
+"unless": "unless = if not「除非」",
+"if": "if 會變成「如果改密碼就不能登入」，語意相反",
+"because": "because 語意不合",
+"although": "although 語意不合"
+}
+},
+"P5G-56": {
+"zh": "Reed 女士可以參加週一或週三的研習。",
+"on": {
+"or": "or 表示二選一",
+"nor": "nor 要搭配 neither",
+"but": "but 表轉折",
+"yet": "yet 表轉折"
+}
+},
+"P5G-57": {
+"zh": "執行長和財務長都沒有空對合併案發表評論。",
+"on": {
+"Neither": "Neither ... nor 是固定搭配",
+"Either": "Either 要搭配 or",
+"Both": "Both 要搭配 and，且動詞要複數",
+"Not only": "Not only 要搭配 but also"
+}
+},
+"P5G-58": {
+"zh": "新印表機不但比舊的快，也更安靜。",
+"on": {
+"not only": "not only A but also B",
+"both": "both 要搭配 and",
+"either": "either 要搭配 or",
+"neither": "neither 要搭配 nor"
+}
+},
+"P5G-59": {
+"zh": "第一季銷售增加了；然而利潤持平。",
+"on": {
+"however": "分號後的轉折副詞「然而」",
+"although": "連接詞，不能放在分號後加逗號",
+"because": "連接詞，且因果關係不合",
+"despite": "介系詞，後面要接名詞"
+}
+},
+"P5G-60": {
+"zh": "商店在連假期間將暫停營業。",
+"on": {
+"during": "介系詞 during + 名詞（一段期間）",
+"while": "連接詞，後面要接子句",
+"among": "「在……之中（三者以上）」，語意不合",
+"between": "「在兩者之間」，語意不合"
+}
+},
+"P5G-61": {
+"zh": "儘管延誤，貨物送達時狀況良好。",
+"on": {
+"Despite": "介系詞「儘管」+ 名詞 the delay",
+"Although": "連接詞，後面要接子句",
+"Even": "副詞「甚至」，不能接名詞表讓步",
+"However": "副詞，不能直接接名詞"
+}
+},
+"P5G-62": {
+"zh": "請在 6 月 5 日星期五之前提交申請。",
+"on": {
+"by": "by + 時間點：在……之前（期限）",
+"until": "until 表示動作持續到某時",
+"since": "since 用於完成式，表示從……以來",
+"within": "within 後接一段期間"
+}
+},
+"P5G-63": {
+"zh": "會議已從上午 10 點改到下午 2 點。",
+"on": {
+"from": "from A to B",
+"on": "on 用於日期",
+"at": "at 不能和 to 搭配表示改期",
+"since": "since 用於完成式"
+}
+},
+"P5G-64": {
+"zh": "Davis 先生不在時，由 Wong 女士主持訓練課程。",
+"on": {
+"In": "in the absence of 固定片語",
+"On": "介系詞搭配錯誤",
+"At": "介系詞搭配錯誤",
+"By": "介系詞搭配錯誤"
+}
+},
+"P5G-65": {
+"zh": "今年我們的銷售數字遠遠領先競爭對手。",
+"on": {
+"ahead of": "ahead of 領先於",
+"instead of": "instead of 代替，語意不合",
+"because of": "because of 因為，語意不合",
+"in spite of": "in spite of 儘管，語意不合"
+}
+},
+"P5G-66": {
+"zh": "Garcia 女士喜歡親自處理客訴。",
+"on": {
+"herself": "反身代名詞 herself 表「親自」",
+"her": "受格，不能放在句尾表親自",
+"hers": "所有格代名詞，語意不合",
+"she": "主格，不能放在句尾"
+}
+},
+"P5G-67": {
+"zh": "Lee 先生和我將主持客服研習。",
+"on": {
+"I": "主格 I，當句子主詞的一部分",
+"me": "受格，不能當主詞",
+"my": "所有格形容詞，後面要接名詞",
+"mine": "所有格代名詞，語意不合"
+}
+},
+"P5G-68": {
+"zh": "桌上的筆電不是我的，一定是她的。",
+"on": {
+"hers": "所有格代名詞 hers = her laptop",
+"her": "所有格形容詞，後面要接名詞",
+"she": "主格，語意不合",
+"herself": "反身代名詞，語意不合"
+}
+},
+"P5G-69": {
+"zh": "員工應將個人物品放在提供的置物櫃裡。",
+"on": {
+"their": "所有格形容詞，修飾 belongings",
+"they": "主格，不能修飾名詞",
+"them": "受格，不能修飾名詞",
+"theirs": "所有格代名詞，後面不能再接名詞"
+}
+},
+"P5G-70": {
+"zh": "兩份提案中，第一份比較務實，但另一份比較便宜。",
+"on": {
+"the other": "兩者中的「另一個」用 the other",
+"another": "another 用於三者以上中的另一個",
+"others": "others 是複數「其他的」",
+"other": "other 不能單獨當主詞"
+}
+},
+"P5G-71": {
+"zh": "今年的營收比去年高。",
+"on": {
+"higher": "比較級，搭配 than",
+"high": "原級，不能和 than 搭配",
+"highest": "最高級，不搭配 than",
+"highly": "副詞，語意與詞性不合"
+}
+},
+"P5G-72": {
+"zh": "Kowalski 科技是該地區最大的太陽能板供應商。",
+"on": {
+"largest": "the + 最高級",
+"larger": "比較級，缺少 than",
+"large": "原級，the large supplier 語意弱且不合",
+"largely": "副詞，不能修飾名詞"
+}
+},
+"P5G-73": {
+"zh": "新款比舊款有效率得多。",
+"on": {
+"much": "much 可以修飾比較級",
+"very": "very 不能修飾比較級",
+"many": "many 修飾可數名詞",
+"most": "most 是最高級"
+}
+},
+"P5G-74": {
+"zh": "請盡快回覆。",
+"on": {
+"quickly": "as + 原級副詞 + as possible，修飾 respond",
+"quick": "形容詞，不能修飾動詞",
+"quicker": "比較級，as ... as 中間要用原級",
+"quickest": "最高級，不合"
+}
+},
+"P5G-75": {
+"zh": "申請表上仍缺少一些資訊。",
+"on": {
+"some": "some 可修飾不可數名詞",
+"many": "many 修飾可數名詞",
+"a few": "a few 修飾可數名詞",
+"several": "several 修飾可數名詞"
+}
+},
+"P5G-76": {
+"zh": "每位員工都必須隨時配戴識別證。",
+"on": {
+"Every": "Every + 單數可數名詞",
+"All": "All 後接複數名詞",
+"Many": "Many 後接複數名詞",
+"Most": "Most 後接複數名詞"
+}
+},
+"P5G-77": {
+"zh": "只有少數顧客抱怨新包裝。",
+"on": {
+"few": "a few + 可數複數名詞",
+"little": "a little 修飾不可數名詞",
+"much": "much 修飾不可數名詞",
+"lot": "a lot 後面要接 of"
+}
+},
+"P5G-78": {
+"zh": "如果我是執行長，我會在員工訓練上投資更多。",
+"on": {
+"were": "與現在事實相反，be 動詞一律用 were",
+"am": "直說法，與 would 不搭配",
+"will be": "if 子句不用 will",
+"have been": "時態不合"
+}
+},
+"P5G-79": {
+"zh": "如有任何問題，請聯絡服務台。",
+"on": {
+"Should": "Should 倒裝 = If you should have",
+"Would": "Would 不能這樣倒裝",
+"Had": "Had 倒裝表過去假設，不合",
+"Unless": "Unless 語意相反"
+}
+},
+"P5G-80": {
+"zh": "要是我們早知道會塞車，就會早點出發了。",
+"on": {
+"would have left": "與過去事實相反：would have + p.p.",
+"would leave": "would + 原形，表現在假設",
+"will leave": "will 表未來，與假設語氣不合",
+"had left": "過去完成式不能當主要子句"
+}
+},
+"P5G-81": {
+"zh": "每位參加者都必須在研討會前提交表單。",
+"on": {
+"submit": "It is essential that + 原形動詞（省略 should）",
+"submits": "第三人稱單數，不合假設語氣規則",
+"submitted": "過去式，不合",
+"will submit": "will 不合"
+}
+},
+"P5G-82": {
+"zh": "直到系統更新後，我們才發現這個錯誤。",
+"on": {
+"did we notice": "Not until 放句首要倒裝：did we notice",
+"we noticed": "沒有倒裝",
+"we did notice": "助動詞位置錯誤，未倒裝",
+"noticed we": "語序錯誤"
+}
+},
+"P5V-01": {
+"zh": "所有新進員工開始工作前必須接受為期兩週的訓練。",
+"on": {
+"undergo": "undergo「經歷、接受」，undergo training 是固定搭配",
+"assemble": "assemble「組裝；集合」",
+"function": "function「運作」，不及物",
+"chase": "chase「追趕」"
+}
+},
+"P5V-02": {
+"zh": "經理要求團隊在董事會前核對銷售數字。",
+"on": {
+"verify": "verify「核實、查證」",
+"inform": "inform「通知」，後面要接人",
+"occur": "occur「發生」，不及物",
+"consist": "consist「由……組成」，不及物，要接 of"
+}
+},
+"P5V-03": {
+"zh": "Tanaka 女士將代表總裁出席開幕典禮。",
+"on": {
+"attend": "attend「出席」，及物動詞，直接接典禮",
+"participate": "participate 要加 in",
+"appear": "appear「出現」，不及物",
+"arrive": "arrive 要加 at"
+}
+},
+"P5V-04": {
+"zh": "請填寫附件表格，並於週五前交回人資部。",
+"on": {
+"complete": "complete a form「填寫表格」",
+"achieve": "achieve「達成（目標）」",
+"finish up": "finish up「完成、收尾」，不和 form 搭配",
+"accomplish": "accomplish「完成（任務）」"
+}
+},
+"P5V-05": {
+"zh": "公司計劃招募 50 名新員工以應付旺季。",
+"on": {
+"recruit": "recruit「招募」",
+"retire": "retire「退休」，不及物",
+"resign": "resign「辭職」",
+"remain": "remain「保持」"
+}
+},
+"P5V-06": {
+"zh": "顧客可以在任何門市用點數兌換禮物卡。",
+"on": {
+"redeem": "redeem ... for「用……兌換」",
+"remove": "remove「移除」",
+"refund": "refund「退款」，受詞是錢",
+"reject": "reject「拒絕」"
+}
+},
+"P5V-07": {
+"zh": "市議會投票通過在市中心興建新圖書館。",
+"on": {
+"approve": "approve「批准」，及物",
+"agree": "agree 要接 to / with",
+"consent": "consent 要接 to",
+"accept to": "accept to 不是正確用法"
+}
+},
+"P5V-08": {
+"zh": "我們的技術人員會診斷問題，並在 24 小時內與您聯繫。",
+"on": {
+"diagnose": "diagnose「診斷」",
+"dedicate": "dedicate「奉獻」",
+"decline": "decline「拒絕；下降」",
+"deserve": "deserve「應得」"
+}
+},
+"P5V-09": {
+"zh": "為了降低成本，工廠改用節能照明。",
+"on": {
+"reduce": "reduce costs「降低成本」",
+"lower down": "lower down 不是正確用法（lower 本身即可）",
+"decrease of": "decrease of 是名詞用法",
+"shorten": "shorten「縮短（長度、時間）」"
+}
+},
+"P5V-10": {
+"zh": "Ito 先生被要求在實習生的第一週負責督導他們。",
+"on": {
+"supervise": "supervise「督導」，to 後接原形動詞",
+"superior": "superior「上級的；上司」",
+"supervision": "supervision「監督」（名詞）",
+"supervisor": "supervisor「主管」（名詞）"
+}
+},
+"P5V-11": {
+"zh": "演出期間請勿使用手機。",
+"on": {
+"refrain": "refrain from V-ing「克制不做」",
+"prevent": "prevent 要接受詞：prevent sb from",
+"avoid": "avoid 直接接 V-ing，不加 from",
+"prohibit": "prohibit 要接受詞"
+}
+},
+"P5V-12": {
+"zh": "飯店的主宴會廳最多可容納 300 位賓客。",
+"on": {
+"accommodate": "accommodate「容納」",
+"accompany": "accompany「陪同」",
+"accumulate": "accumulate「累積」",
+"accustom": "accustom「使習慣」"
+}
+},
+"P5V-13": {
+"zh": "我們想對您一直以來的支持表達感謝。",
+"on": {
+"express": "express appreciation「表達感謝」",
+"expose": "expose「暴露」",
+"expand": "expand「擴大」",
+"expire": "expire「到期」"
+}
+},
+"P5V-14": {
+"zh": "保固不包含因使用不當造成的損壞。",
+"on": {
+"cover": "cover「涵蓋」",
+"include in": "include in 用法錯誤",
+"protect": "protect「保護」，不搭配損壞",
+"insure": "insure「為……投保」"
+}
+},
+"P5V-15": {
+"zh": "請保留收據作為購買證明。",
+"on": {
+"receipt": "receipt「收據」",
+"recipe": "recipe「食譜」",
+"recipient": "recipient「收件人」",
+"reception": "reception「接待處；歡迎會」"
+}
+},
+"P5V-16": {
+"zh": "職務說明寫明應徵者需至少三年經驗。",
+"on": {
+"description": "job description「職務說明」",
+"subscription": "subscription「訂閱」",
+"prescription": "prescription「處方」",
+"inscription": "inscription「題字、銘文」"
+}
+},
+"P5V-17": {
+"zh": "由於需求很高，演唱會加開了第二場。",
+"on": {
+"demand": "high demand「需求高」",
+"supply": "supply「供給」，供給高不會加場",
+"request": "request 不和 high 搭配",
+"order": "order「訂單；順序」"
+}
+},
+"P5V-18": {
+"zh": "所有費用報告都必須附上收據正本才能核銷。",
+"on": {
+"expense reports": "expense reports「費用報告」",
+"exposures": "exposures「暴露；曝光」",
+"expansions": "expansions「擴張」",
+"expectations": "expectations「期望」"
+}
+},
+"P5V-19": {
+"zh": "Hall 女士在國際貿易法方面有豐富的專業。",
+"on": {
+"expertise": "expertise「專業知識」",
+"expert": "expert 指「專家」（人）",
+"expertly": "expertly 副詞",
+"experiment": "experiment「實驗」"
+}
+},
+"P5V-20": {
+"zh": "設計比賽的截止日是 9 月 30 日。",
+"on": {
+"deadline": "deadline「截止日期」",
+"headline": "headline「標題」",
+"guideline": "guideline「準則」",
+"timeline": "timeline「時程表」"
+}
+},
+"P5V-21": {
+"zh": "如果想收到每月電子報，請填寫訂閱表。",
+"on": {
+"subscription": "subscription「訂閱」",
+"description": "description「描述」",
+"prescription": "prescription「處方」",
+"transcription": "transcription「抄本、逐字稿」"
+}
+},
+"P5V-22": {
+"zh": "新分行經理對人事任用有完全的決定權。",
+"on": {
+"authority": "authority over「對……的權力」",
+"authorship": "authorship「著作權、作者身分」",
+"authenticity": "authenticity「真實性」",
+"author": "author「作者」"
+}
+},
+"P5V-23": {
+"zh": "多虧志工的奉獻，節慶非常成功。",
+"on": {
+"dedication": "dedication「奉獻」",
+"deduction": "deduction「扣除；推論」",
+"definition": "definition「定義」",
+"destination": "destination「目的地」"
+}
+},
+"P5V-24": {
+"zh": "十人以上團體可享八折票價。",
+"on": {
+"discount": "at a 20 percent discount「打八折」",
+"account": "account「帳戶」",
+"amount": "amount「金額」",
+"count": "count「計數」"
+}
+},
+"P5V-25": {
+"zh": "簽約前請仔細閱讀條款與細則。",
+"on": {
+"conditions": "terms and conditions「條款與細則」",
+"situations": "situations「情況」",
+"positions": "positions「職位」",
+"locations": "locations「地點」"
+}
+},
+"P5V-26": {
+"zh": "只有持有效證件的員工才能進入實驗室。",
+"on": {
+"valid": "valid「有效的」",
+"vacant": "vacant「空的」",
+"various": "various「各種的」",
+"vital": "vital「極重要的」"
+}
+},
+"P5V-27": {
+"zh": "這間公寓位於地鐵站和幾家購物中心附近，地點便利。",
+"on": {
+"conveniently": "副詞 conveniently 修飾 located",
+"convenient": "形容詞，不能修飾過去分詞 located",
+"convenience": "名詞「便利」",
+"conveniences": "名詞複數"
+}
+},
+"P5V-28": {
+"zh": "Silva 女士負責籌辦公司的年度員工旅遊。",
+"on": {
+"responsible": "be responsible for「負責」",
+"capable": "capable 要接 of",
+"eligible": "eligible for 是「有資格」",
+"available": "available「有空的」"
+}
+},
+"P5V-29": {
+"zh": "在這裡工作滿一年的員工有資格請帶薪假。",
+"on": {
+"eligible": "be eligible for「有資格獲得」",
+"possible": "possible 不能用人當主詞",
+"likely": "likely 要接 to V",
+"able": "able 要接 to V"
+}
+},
+"P5V-30": {
+"zh": "博物館週日免費對外開放。",
+"on": {
+"open": "be open to the public「對外開放」",
+"opening": "opening 是名詞或現在分詞",
+"opened": "opened 是被打開的動作",
+"openly": "openly「公開地」，副詞"
+}
+},
+"P5V-31": {
+"zh": "兩家公司經過數月協商，達成互惠協議。",
+"on": {
+"mutually beneficial": "副詞＋形容詞「互惠的」，修飾 agreement",
+"mutual benefit": "名詞片語，不能修飾名詞",
+"mutually benefit": "副詞＋動詞，不合文法",
+"mutuality": "名詞「相互關係」"
+}
+},
+"P5V-32": {
+"zh": "有興趣的應徵者請將履歷和求職信寄到以下地址。",
+"on": {
+"following": "the following address「下列地址」",
+"follow": "原形動詞，不能修飾名詞",
+"followed": "followed 語意不合",
+"follower": "follower「追隨者」"
+}
+},
+"P5V-33": {
+"zh": "飯店提供往返機場的免費接駁服務。",
+"on": {
+"complimentary": "complimentary「免費贈送的」",
+"complementary": "complementary「互補的」，常見陷阱",
+"compliment": "compliment「讚美」",
+"complete": "complete「完整的」"
+}
+},
+"P5V-34": {
+"zh": "新流程預期能縮短診所的等候時間。",
+"on": {
+"expected": "be expected to V「預期會」",
+"expecting": "expecting 表主動，語意變成流程在期待",
+"expectation": "名詞「期望」",
+"expectant": "expectant「期待的；懷孕的」"
+}
+},
+"P5V-35": {
+"zh": "Brooks 女士做了一場令客戶印象深刻、很有說服力的簡報。",
+"on": {
+"persuasive": "形容詞「有說服力的」，修飾 presentation",
+"persuade": "動詞「說服」",
+"persuasion": "名詞「說服」",
+"persuasively": "副詞"
+}
+},
+"P5V-36": {
+"zh": "新店將於 5 月 1 日正式開幕。",
+"on": {
+"officially": "副詞「正式地」，放在 will 和 open 之間",
+"office": "名詞「辦公室」",
+"official": "形容詞「官方的」，不能修飾動詞",
+"officer": "名詞「官員」"
+}
+},
+"P5V-37": {
+"zh": "自從公司推出網路商店以來，利潤急遽上升。",
+"on": {
+"sharply": "副詞「急遽地」，修飾 risen",
+"sharp": "形容詞，不能修飾動詞",
+"sharpen": "動詞「使銳利」",
+"sharpness": "名詞「銳利」"
+}
+},
+"P5V-38": {
+"zh": "整修幾乎完成了，只剩油漆。",
+"on": {
+"nearly": "nearly「幾乎」",
+"near": "near「靠近」",
+"nearby": "nearby「附近的」",
+"nearer": "nearer 比較級"
+}
+},
+"P5V-39": {
+"zh": "請至少在預約時間前 15 分鐘抵達。",
+"on": {
+"at least": "at least「至少」",
+"at last": "at last「終於」",
+"at most": "at most「最多」，語意不合",
+"at once": "at once「立刻」"
+}
+},
+"P5V-40": {
+"zh": "Grant 先生經常出國，所以很少在辦公室。",
+"on": {
+"frequently": "副詞「經常地」，修飾 travels",
+"frequent": "形容詞，不能修飾動詞",
+"frequency": "名詞「頻率」",
+"frequented": "過去分詞，語意不合"
+}
+},
+"P5V-41": {
+"zh": "兩位候選人同樣符合資格，所以很難決定。",
+"on": {
+"equally": "副詞 equally 修飾形容詞 qualified",
+"equal": "形容詞，不能修飾形容詞",
+"equality": "名詞「平等」",
+"equalize": "動詞「使相等」"
+}
+},
+"P5V-42": {
+"zh": "班機延誤了，因此我們錯過了轉機。",
+"on": {
+"consequently": "consequently「因此」，因果關係",
+"nevertheless": "nevertheless「儘管如此」，轉折",
+"meanwhile": "meanwhile「同時」",
+"otherwise": "otherwise「否則」"
+}
+},
+"P5V-43": {
+"zh": "Young 女士最近升為區域總監。",
+"on": {
+"recently": "recently「最近」，可搭配現在完成式",
+"lately ago": "lately ago 是錯誤用法",
+"soon": "soon「很快」，指未來",
+"shortly": "shortly「不久後」，指未來"
+}
+},
+"P5V-44": {
+"zh": "研討會將聚焦於提升顧客滿意度的策略。",
+"on": {
+"on": "focus on「專注於」",
+"in": "in 搭配錯誤",
+"at": "at 搭配錯誤",
+"for": "for 搭配錯誤"
+}
+},
+"P5V-45": {
+"zh": "Wu 先生負責公司的海外業務。",
+"on": {
+"of": "in charge of「負責」",
+"for": "for 搭配錯誤",
+"with": "with 搭配錯誤",
+"on": "on 搭配錯誤"
+}
+},
+"P5V-46": {
+"zh": "行程費用包含餐點、交通，以及所有博物館的門票。",
+"on": {
+"to": "admission to「……的入場」",
+"for": "for 搭配錯誤",
+"of": "of 搭配錯誤",
+"at": "at 搭配錯誤"
+}
+},
+"P5V-47": {
+"zh": "新政策將於 1 月 1 日生效。",
+"on": {
+"effect": "take effect「生效」",
+"affect": "affect 是動詞「影響」",
+"effort": "effort「努力」",
+"efficiency": "efficiency「效率」"
+}
+},
+"P5V-48": {
+"zh": "系統升級期間，感謝您的耐心等候。",
+"on": {
+"out": "carry out「執行」",
+"on": "carry on「繼續」",
+"off": "carry off「贏得；帶走」",
+"over": "carry over「延續、結轉」"
+}
+},
+"P5V-49": {
+"zh": "請填寫問卷，並放在接待櫃台。",
+"on": {
+"out": "fill out「填寫（表格）」",
+"up": "fill up「裝滿」",
+"on": "fill on 不是片語",
+"over": "fill over 不是片語"
+}
+},
+"P5V-50": {
+"zh": "公司正在找能符合其環保標準的供應商。",
+"on": {
+"with": "comply with「遵守、符合」",
+"to": "to 搭配錯誤",
+"for": "for 搭配錯誤",
+"by": "by 搭配錯誤"
+}
+},
+"P5V-51": {
+"zh": "Evans 先生休假到月底。",
+"on": {
+"on": "on leave「休假中」",
+"in": "in 搭配錯誤",
+"at": "at 搭配錯誤",
+"for": "for 搭配錯誤"
+}
+},
+"P5V-52": {
+"zh": "專案成功與否主要取決於團隊合作。",
+"on": {
+"on": "depend on「取決於」",
+"in": "in 搭配錯誤",
+"of": "of 搭配錯誤",
+"at": "at 搭配錯誤"
+}
+},
+"P5V-53": {
+"zh": "Kaur 女士因優異的業績而獲得升遷。",
+"on": {
+"in": "in recognition of「為表彰」",
+"on": "on 搭配錯誤",
+"at": "at 搭配錯誤",
+"for": "for 搭配錯誤（for recognition of 不是固定用法）"
+}
+},
+"P5V-54": {
+"zh": "所有樣本都必須依照安全規範處理。",
+"on": {
+"in": "in accordance with「依照」",
+"on": "on 搭配錯誤",
+"by": "by 搭配錯誤",
+"with": "with 搭配錯誤"
+}
+},
+"P5V-55": {
+"zh": "本辦公室因整修暫停營業，直到另行通知。",
+"on": {
+"until": "until further notice「直到另行通知」",
+"by": "by 表期限",
+"since": "since 用於完成式",
+"during": "during 後接期間名詞"
+}
+},
+"P5V-56": {
+"zh": "博物館的新展覽展出到八月底。",
+"on": {
+"on": "on display「展示中」",
+"in": "in 搭配錯誤",
+"at": "at 搭配錯誤",
+"under": "under 搭配錯誤"
+}
+},
+"P5V-57": {
+"zh": "Dubois 女士很可能接任設計部主管。",
+"on": {
+"likely": "be likely to V「很可能」",
+"probably": "probably 是副詞，不能接 to V",
+"possibly": "possibly 是副詞",
+"maybe": "maybe 是副詞"
+}
+},
+"P5V-58": {
+"zh": "新的停車規定將影響所有員工，包括主管。",
+"on": {
+"affect": "affect（v.）影響",
+"effect": "effect 多當名詞",
+"effective": "effective 形容詞",
+"affection": "affection「情感」"
+}
+},
+"P5V-59": {
+"zh": "行程有任何變動請通知我。",
+"on": {
+"inform": "inform + 人 + of + 事",
+"explain": "explain 不能直接接人",
+"describe": "describe 不能直接接人",
+"say": "say 不能直接接人"
+}
+},
+"P5V-60": {
+"zh": "經理會在午餐時把新員工介紹給其他同事。",
+"on": {
+"introduce": "introduce A to B",
+"present to": "present to 位置錯誤",
+"tell": "tell 不搭配 to the staff 表介紹",
+"speak": "speak 不及物"
+}
+},
+"P5V-61": {
+"zh": "Park 女士因班機取消而無法出席會議。",
+"on": {
+"attend": "attend「出席」",
+"attend to": "attend to「處理、照料」",
+"attendance": "名詞「出席」",
+"attendant": "名詞「服務員」"
+}
+},
+"P5V-62": {
+"zh": "這張折價券僅限單次購買使用。",
+"on": {
+"purchase": "purchase「購買（名詞）」",
+"purchaser": "purchaser「購買者」",
+"purchasing": "purchasing 動名詞，語意不合",
+"purchased": "過去分詞，不能當名詞"
+}
+},
+"P5V-63": {
+"zh": "開會前請先看一下寄給你的議程。",
+"on": {
+"review": "review「檢視、看過」",
+"revise": "revise「修改」",
+"revive": "revive「復甦」",
+"reveal": "reveal「揭露」"
+}
+},
+"P6-01-1": {
+"zh": "您選擇的特殊米色紙張暫時缺貨。",
+"on": {
+"unavailable": "unavailable「無法取得的、缺貨」，和下一句供應商才要補貨相符",
+"unlimited": "unlimited「無限的」，語意相反",
+"unclear": "unclear「不清楚的」",
+"unaffordable": "unaffordable「負擔不起的」"
+}
+},
+"P6-01-2": {
+"zh": "如果您選擇第二個方案，我們會在兩個工作天內出貨。",
+"on": {
+"If you choose the second option": "呼應前一句的兩個選擇，「立刻改用白紙印」才能兩天內出貨",
+"Despite this": "Despite this「儘管如此」，前後沒有轉折",
+"As a result of the delay": "As a result of the delay「由於延誤」，延誤不會讓出貨變快",
+"In contrast": "In contrast「相較之下」，沒有對比關係"
+}
+},
+"P6-01-3": {
+"zh": "無論選哪一種，都不會額外收費。",
+"on": {
+"Either way, there will be no additional charge.": "Either way 承接上文的兩個選項，最連貫",
+"Our new office is located on Pine Street.": "辦公室地址與訂單無關",
+"Business cards are our most popular product.": "名片銷量與這封信的目的無關",
+"Thank you for applying for the position.": "應徵職位與訂單無關"
+}
+},
+"P6-01-4": {
+"zh": "造成不便我們深感抱歉，並感謝您的體諒。",
+"on": {
+"appreciate": "and 連接兩個現在式動詞 apologize ... and appreciate",
+"appreciated": "過去式，與前面的現在式不平行",
+"will have appreciated": "未來完成式，語意不合",
+"appreciating": "V-ing 無法當主要動詞"
+}
+},
+"P6-02-1": {
+"zh": "Carlton 大樓東翼的電梯將於 6 月 3 日至 5 日進行維修。",
+"on": {
+"undergoing": "be undergoing maintenance「進行維修」",
+"underneath": "underneath「在……下面」",
+"under way": "under way 後面不能直接接名詞",
+"understood": "understood「理解的」"
+}
+},
+"P6-02-2": {
+"zh": "貨梯也將停止使用。",
+"on": {
+"The freight elevator will also be out of service.": "下一句說貨物改從卸貨區運送，前面需要「貨梯也停用」當原因",
+"The building was completed in 1998.": "建造年份與維修公告無關",
+"Rent payments are due on the first of the month.": "繳租日期與維修無關",
+"Visitors must show a photo ID at the entrance.": "訪客證件與電梯維修無關"
+}
+},
+"P6-02-3": {
+"zh": "我們了解這可能會造成一些不便。",
+"on": {
+"inconvenience": "some + 名詞 inconvenience",
+"inconvenient": "形容詞，some 後缺名詞",
+"inconveniently": "副詞",
+"inconvenienced": "過去分詞"
+}
+},
+"P6-02-4": {
+"zh": "關於維修時程的任何問題，請洽管理處分機 200。",
+"on": {
+"Any": "Any + 複數名詞 questions",
+"Every": "Every 後接單數名詞",
+"Each": "Each 後接單數名詞",
+"Much": "Much 修飾不可數名詞"
+}
+},
+"P6-03-1": {
+"zh": "我們對您在面試過程中的表現印象深刻。",
+"on": {
+"performance": "performance「表現」",
+"permission": "permission「許可」",
+"prevention": "prevention「預防」",
+"persistence": "persistence「堅持」，不是面試中評價的重點"
+}
+},
+"P6-03-2": {
+"zh": "您的第一個上班日是 8 月 12 日星期一。",
+"on": {
+"will be": "到職日在未來，用 will be",
+"was": "過去式，與未來到職不合",
+"has been": "現在完成式不合",
+"had been": "過去完成式不合"
+}
+},
+"P6-03-3": {
+"zh": "接受這份工作需要幾個步驟。",
+"on": {
+"To accept this offer, a few steps are required.": "引出下一句「簽合約並寄回」的步驟",
+"Our company was founded in 2005.": "公司成立年份與錄取流程無關",
+"Unfortunately, the position has been filled.": "與錄取通知矛盾",
+"Interviews will be held next week.": "已經錄取，不會再面試"
+}
+},
+"P6-03-4": {
+"zh": "我們期待歡迎您加入團隊。",
+"on": {
+"welcoming": "look forward to + V-ing",
+"welcome": "to 是介系詞，不接原形",
+"welcomed": "過去分詞不合",
+"be welcomed": "被動語態，主詞是我們，語意不合"
+}
+},
+"P6-04-1": {
+"zh": "社區聚會空間可供在地團體免費預約。",
+"on": {
+"reserved": "can be + p.p. 被動：空間「被預約」",
+"reserving": "現在分詞，can be reserving 語態錯誤",
+"reserve": "原形動詞，can be reserve 不合文法",
+"reservation": "名詞，can be reservation 語意不通"
+}
+},
+"P6-04-2": {
+"zh": "這項計畫主要由 Harper 家族基金會捐款資助。",
+"on": {
+"largely": "副詞「主要地」，修飾 was funded",
+"large": "形容詞，不能修飾動詞",
+"larger": "比較級形容詞",
+"largeness": "名詞"
+}
+},
+"P6-04-3": {
+"zh": "除了書籍之外，分館還會提供許多活動。",
+"on": {
+"In addition to books, the branch will offer many programs.": "下一句用 also 提到語言課程，前面需要「還有很多活動」",
+"The library closes at 6 P.M. on weekdays.": "開館時間不能引出課程內容",
+"Ms. Harper has lived in Greenville since 1990.": "Harper 女士的居住年資與分館無關",
+"Construction costs have risen sharply this year.": "建造成本與服務內容無關"
+}
+},
+"P6-04-4": {
+"zh": "我們很高興能提供這些課程。",
+"on": {
+"provide": "provide「提供」",
+"prevent": "prevent「阻止」",
+"pretend": "pretend「假裝」",
+"predict": "predict「預測」"
+}
+},
+"P6-05-1": {
+"zh": "紙本表格將不再被受理。",
+"on": {
+"accepted": "accepted「被接受」",
+"accessed": "accessed「被存取」",
+"excepted": "excepted「被排除」，拼字相近的陷阱",
+"expected": "expected「被預期」"
+}
+},
+"P6-05-2": {
+"zh": "您送出申請時主管會收到自動通知，這應該能加快核准流程。",
+"on": {
+"which": "非限定關代 which，指前面整件事",
+"what": "what 不能有先行詞",
+"who": "who 用於人",
+"it": "it 會讓兩個子句沒有連接詞"
+}
+},
+"P6-05-3": {
+"zh": "強烈鼓勵所有員工參加。",
+"on": {
+"All employees are strongly encouraged to attend.": "承上（訓練時間地點）啟下（無法參加者看錄影）",
+"The cafeteria will be closed that day.": "餐廳休息與訓練無關",
+"Vacation days cannot be carried over.": "假期能否延用與訓練無關",
+"Room B was recently renovated.": "會議室整修與參加訓練無關"
+}
+},
+"P6-05-4": {
+"zh": "如果登入有任何問題，請與我聯絡。",
+"on": {
+"any": "if 條件句中用 any；trouble 不可數",
+"many": "many 修飾可數名詞",
+"few": "few 修飾可數名詞，且語意不合",
+"each": "each 後接單數可數名詞"
+}
+},
+"P6-06-1": {
+"zh": "此外，消費超過 1,000 美元的顧客享免費運送與安裝。",
+"on": {
+"In addition,": "In addition 表示「此外」，在折扣之外再加碼",
+"However,": "However 表轉折，前後沒有相反",
+"Otherwise,": "Otherwise「否則」",
+"Instead,": "Instead「反而」"
+}
+},
+"P6-06-2": {
+"zh": "我們的業務人員會幫您選出最適合的型號。",
+"on": {
+"best": "the + 最高級 best",
+"better": "比較級需要比較對象",
+"good": "原級 the good model 不自然",
+"well": "well 是副詞"
+}
+},
+"P6-06-3": {
+"zh": "我們也提供彈性付款方案。",
+"on": {
+"We also offer flexible payment plans.": "延續推銷內容，是廣告常見寫法",
+"Our store first opened in 1985.": "開幕年份與購買協助無關",
+"Refrigerators use a lot of electricity.": "家電耗電與廣告訴求相反",
+"The sale ended last week.": "與特賣日期矛盾"
+}
+},
+"P6-06-4": {
+"zh": "在您到店之前，先上網比較產品並閱讀評價。",
+"on": {
+"visit": "before 時間子句用現在式表未來",
+"will visit": "時間子句不用 will",
+"visited": "過去式不合",
+"visiting": "V-ing 不能當子句動詞"
+}
+},
+"P6-07-1": {
+"zh": "客戶要求以視訊方式參加會議。",
+"on": {
+"join": "to 後接原形動詞 join",
+"joint": "形容詞「聯合的」",
+"joining": "V-ing 不接在 to 後",
+"joiner": "名詞「木工」"
+}
+},
+"P6-07-2": {
+"zh": "會議仍在 5A 會議室舉行。",
+"on": {
+"The meeting will still take place in Room 5A.": "改期後補充地點不變，接下來提醒帶資料，邏輯順暢",
+"The client is based in Toronto.": "客戶所在地與會議安排無關",
+"The IT department hired two new staff.": "資訊部人事與會議無關",
+"Thursday is a national holiday.": "與改期原因（設備準備）不符"
+}
+},
+"P6-07-3": {
+"zh": "請每位組長簡短摘要目前完成的進度。",
+"on": {
+"summary": "a short + 名詞 summary",
+"summarize": "動詞",
+"summarized": "過去分詞",
+"summarily": "副詞「草率地」"
+}
+},
+"P6-07-4": {
+"zh": "如果週五早上不方便，請在週三前告訴我，以便我另作安排。",
+"on": {
+"so that": "表目的「以便」",
+"even if": "「即使」",
+"whereas": "「然而（對比）」",
+"unless": "「除非」"
+}
+},
+"P6-08-1": {
+"zh": "商品必須未使用，並以原包裝退回。",
+"on": {
+"returned": "與 unused 並列的過去分詞，表被動「被退回」",
+"returning": "現在分詞表主動，語意不合",
+"return": "原形動詞，結構不平行",
+"to return": "不定詞，結構不平行"
+}
+},
+"P6-08-2": {
+"zh": "我們會用電子郵件寄給您預付運送標籤。",
+"on": {
+"A prepaid shipping label will be e-mailed to you.": "下一句 print it 的 it 指可列印的標籤",
+"Our stores are open seven days a week.": "門市營業時間與線上退貨流程無關",
+"Most items are made from recycled materials.": "材質與退貨流程無關",
+"Gift cards cannot be returned.": "禮物卡規定與退貨步驟不連貫"
+}
+},
+"P6-08-3": {
+"zh": "除非商品損壞或有瑕疵，否則運費不予退還。",
+"on": {
+"unless": "unless「除非」",
+"because": "because 語意不合",
+"so": "so 表結果，語意不合",
+"while": "while 表對比或同時"
+}
+},
+"P6-08-4": {
+"zh": "如需更多資訊，請聯絡客服團隊。",
+"on": {
+"further": "further information「更多資訊」",
+"farther": "farther 用於實際距離",
+"furthest": "最高級，語意不合",
+"far": "far 原級，語意不合"
+}
+}
+}
